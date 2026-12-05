@@ -390,7 +390,7 @@
         <video id="original-intro-video" class="w-full h-full object-contain bg-black"
             src="vd6s.net_Netflix_New_Logo_Animation_2019_1080p.mp4" playsinline preload="auto"></video>
 
-        <!-- Center Play Prompt (Shows if browser blocks autoplay on initial load) -->
+        <!-- Center Play Prompt (Last-resort fallback only if even muted autoplay is blocked) -->
         <div id="intro-play-overlay"
             onclick="if (event.target === this && !document.getElementById('intro-start-btn')?.classList.contains('hidden')) manualStartIntroVideo()"
             class="hidden absolute inset-0 z-10 bg-black/85 backdrop-blur-sm flex-col items-center justify-center gap-4 px-4 text-center">
@@ -398,7 +398,7 @@
                 class="font-display text-6xl sm:text-7xl text-[#E50914] tracking-wider drop-shadow-[0_0_25px_rgba(229,9,20,0.6)]">
                 NETFLIX</div>
             <p id="intro-status-msg" class="text-xs sm:text-sm text-neutral-300 max-w-md">
-                Tap below to start the Netflix intro with full audio.
+                Tap below to start Srushtiii's Birthday Special.
             </p>
             <div class="flex flex-wrap items-center justify-center gap-3 mt-1">
                 <button id="intro-start-btn" onclick="manualStartIntroVideo()"
@@ -422,13 +422,13 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- 2. "WHO'S WATCHING?" MILESTONE PROFILE GATE                           -->
+    <!-- 2. BIRTHDAY EDITION PROFILE GATE (NO OTHER FACES, BIRTHDAY THEMED)    -->
     <!-- ===================================================================== -->
     <div id="profile-screen"
         class="fixed inset-0 z-[90] hidden flex-col items-center justify-center bg-[#0b0b0c] px-4 py-10 overflow-y-auto">
         <!-- Ambient Radial Glow -->
         <div
-            class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,rgba(229,9,20,0.14),transparent_60%)]">
+            class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,rgba(229,9,20,0.16),transparent_60%)]">
         </div>
 
         <!-- Top-Left NETFLIX Wordmark -->
@@ -437,28 +437,29 @@
         </div>
 
         <div class="relative z-10 max-w-4xl w-full text-center my-auto">
-            <span class="inline-block text-[11px] font-bold tracking-[0.28em] uppercase text-neutral-400 mb-3">SELECT
-                CHAPTER</span>
+            <span class="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.28em] uppercase text-[#E50914] bg-white/[0.06] border border-white/10 px-4 py-1.5 rounded-full mb-4">
+                🎂 BIRTHDAY EDITION • SRUSHTIII
+            </span>
             <h1 id="whos-watching-heading"
                 class="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white mb-2 sm:mb-3">
-                Who's watching?
+                It's Srushtiii's Day!
             </h1>
-            <p id="profile-manage-banner" class="hidden text-xs sm:text-sm text-[#E50914] font-semibold mb-4">
-                Tap any milestone card below to rename it
+            <p class="text-xs sm:text-sm text-neutral-400">
+                Choose a birthday profile to enter the celebration
+            </p>
+            <p id="profile-manage-banner" class="hidden text-xs sm:text-sm text-[#E50914] font-semibold mt-3">
+                Tap any card below to rename it
             </p>
 
-            <!-- Milestone Profile Cards Grid -->
+            <!-- Birthday Profile Cards Grid -->
             <div id="profiles-grid"
-                class="grid grid-cols-2 sm:grid-cols-4 gap-5 sm:gap-7 max-w-3xl mx-auto mt-7 sm:mt-10 mb-10 sm:mb-12">
+                class="grid grid-cols-2 sm:grid-cols-4 gap-5 sm:gap-7 max-w-3xl mx-auto mt-8 sm:mt-10 mb-8 sm:mb-10">
                 <!-- Injected dynamically via renderProfiles() -->
             </div>
 
-            <div class="flex flex-wrap items-center justify-center gap-3.5">
-                <button id="manage-profiles-btn" onclick="toggleManageProfiles()"
-                    class="border border-white/25 hover:border-white text-neutral-300 hover:text-white text-xs font-semibold tracking-[0.2em] uppercase px-7 py-3 rounded-full transition">
-                    Manage Profiles
-                </button>
-            </div>
+            <p class="text-[11px] font-medium tracking-[0.22em] uppercase text-neutral-500">
+                Tap any card to start the show
+            </p>
         </div>
     </div>
 
@@ -848,31 +849,35 @@
             birthdayLetter:
                 "Happy Birthday, Srushtiii! 🎂\n\nLooking through all our photos and videos made me realize how lucky we are to have a friend like you. Whether we're laughing over literally nothing, hyping each other up, or making questionable last-minute plans, life is infinitely better with you around.\n\nMay this new year bring you massive wins, peaceful mornings, wild adventures, and everything your heart has been wishing for. Keep shining!",
 
-            // "Who's Watching?" Milestone Profiles (Matches reference video style: 1 Month, 3 Months, 5 Months, 6 Months)
+            // Birthday-themed Netflix Profile Cards (clean custom SVG avatars, zero external faces)
             profiles: [
                 {
-                    id: "1m",
-                    name: "1 Month",
-                    filterTag: "1m",
-                    avatar: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=700&q=80"
+                    id: "star",
+                    name: "Srushtiii 👑",
+                    subtitle: "Birthday Star",
+                    filterTag: "star",
+                    avatar: "data:image/svg+xml;charset=utf-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E50914"/><stop offset="100%" stop-color="#7f060d"/></linearGradient></defs><rect width="160" height="160" fill="url(#g1)"/><circle cx="80" cy="80" r="64" fill="rgba(255,255,255,0.08)"/><path d="M44 106 L38 60 L62 78 L80 48 L98 78 L122 60 L116 106 Z" fill="#FBBF24" stroke="#FEF3C7" stroke-width="3" stroke-linejoin="round"/><rect x="44" y="111" width="72" height="9" rx="4.5" fill="#FEF3C7"/><circle cx="38" cy="56" r="4" fill="#FEF3C7"/><circle cx="80" cy="44" r="5" fill="#FEF3C7"/><circle cx="122" cy="56" r="4" fill="#FEF3C7"/></svg>')
                 },
                 {
-                    id: "3m",
-                    name: "3 Months",
-                    filterTag: "3m",
-                    avatar: "https://images.unsplash.com/photo-1516726817505-f5ed825624d8?auto=format&fit=crop&w=700&q=80"
+                    id: "cake",
+                    name: "Cake & Wishes 🎂",
+                    subtitle: "Make a Wish",
+                    filterTag: "cake",
+                    avatar: "data:image/svg+xml;charset=utf-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b91c1c"/></linearGradient></defs><rect width="160" height="160" fill="url(#g2)"/><circle cx="80" cy="80" r="64" fill="rgba(255,255,255,0.08)"/><rect x="42" y="88" width="76" height="32" rx="8" fill="#FFFBEB"/><rect x="52" y="68" width="56" height="22" rx="6" fill="#FDE68A"/><path d="M42 96 Q54 104 66 96 Q80 104 94 96 Q106 104 118 96" fill="none" stroke="#F43F5E" stroke-width="4" stroke-linecap="round"/><rect x="64" y="50" width="6" height="18" rx="3" fill="#FFFFFF"/><rect x="77" y="46" width="6" height="22" rx="3" fill="#FFFFFF"/><rect x="90" y="50" width="6" height="18" rx="3" fill="#FFFFFF"/><path d="M67 42 C64 46 70 50 67 42 Z" fill="#FEF08A"/><circle cx="67" cy="46" r="4" fill="#FDE047"/><circle cx="80" cy="42" r="4.5" fill="#FDE047"/><circle cx="93" cy="46" r="4" fill="#FDE047"/></svg>')
                 },
                 {
-                    id: "5m",
-                    name: "5 Months",
-                    filterTag: "5m",
-                    avatar: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=700&q=80"
+                    id: "party",
+                    name: "Party Mode 🎉",
+                    subtitle: "Squad & Reels",
+                    filterTag: "party",
+                    avatar: "data:image/svg+xml;charset=utf-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160"><defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#8b5cf6"/><stop offset="100%" stop-color="#31105f"/></linearGradient></defs><rect width="160" height="160" fill="url(#g3)"/><circle cx="80" cy="80" r="64" fill="rgba(255,255,255,0.08)"/><path d="M80 38 L91 66 L122 68 L98 88 L106 118 L80 101 L54 118 L62 88 L38 68 L69 66 Z" fill="#FDE047" stroke="#FEF9C3" stroke-width="3" stroke-linejoin="round"/><circle cx="42" cy="46" r="4" fill="#F472B6"/><circle cx="122" cy="44" r="5" fill="#38BDF8"/><circle cx="124" cy="112" r="4" fill="#34D399"/><circle cx="38" cy="112" r="4" fill="#FBBF24"/></svg>')
                 },
                 {
-                    id: "6m",
-                    name: "6 Months",
-                    filterTag: "6m",
-                    avatar: "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=700&q=80"
+                    id: "gift",
+                    name: "Birthday Vault 🎁",
+                    subtitle: "Core Memories",
+                    filterTag: "gift",
+                    avatar: "data:image/svg+xml;charset=utf-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160"><defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0ea5e9"/><stop offset="100%" stop-color="#1e1b4b"/></linearGradient></defs><rect width="160" height="160" fill="url(#g4)"/><circle cx="80" cy="80" r="64" fill="rgba(255,255,255,0.08)"/><rect x="44" y="72" width="72" height="48" rx="8" fill="#F8FAFC"/><rect x="40" y="60" width="80" height="16" rx="6" fill="#FFFFFF"/><rect x="74" y="60" width="12" height="60" fill="#E50914"/><rect x="44" y="88" width="72" height="10" fill="#E50914"/><path d="M80 60 C66 42 50 48 60 60 Z" fill="#F43F5E"/><path d="M80 60 C94 42 110 48 100 60 Z" fill="#FB7185"/></svg>')
                 }
             ],
 
@@ -1712,6 +1717,9 @@
                     if (!e.target?.closest?.("[data-skip-intro]")) {
                         unlockBackgroundMusic();
                     }
+                    if (e.target?.closest?.("#sound-trigger-btn")) {
+                        return;
+                    }
                     const vid = document.getElementById("original-intro-video");
                     if (vid && vid.muted && !vid.paused) {
                         vid.muted = false;
@@ -1772,7 +1780,7 @@
                 if (startBtn) startBtn.classList.add("hidden");
                 if (statusMsg) {
                     statusMsg.innerHTML =
-                        'Could not load <code class="text-white">vd6s.net_Netflix_New_Logo_Animation_2019_1080p.mp4</code>. Make sure it stays in the same folder as <code>netflix.html</code>.';
+                        'Could not load <code class="text-white">vd6s.net_Netflix_New_Logo_Animation_2019_1080p.mp4</code>. Make sure it stays in the same folder as <code>index.html</code>.';
                 }
                 if (overlay) {
                     overlay.classList.remove("hidden");
@@ -1787,17 +1795,27 @@
                     startIntroOverlapMonitor(vid);
                 })
                 .catch(() => {
-                    if (!vid.error) {
-                        if (startBtn) startBtn.classList.remove("hidden");
-                        if (statusMsg) {
-                            statusMsg.innerHTML =
-                                'Tap <strong>▶ Play With Sound</strong> to start the Netflix intro with full audio.';
-                        }
-                        if (overlay) {
-                            overlay.classList.remove("hidden");
-                            overlay.classList.add("flex");
-                        }
-                    }
+                    if (vid.error) return;
+                    // Browser blocked unmuted autoplay on initial load -> immediately start playing muted with no button!
+                    vid.muted = true;
+                    updateIntroSoundUI(true);
+                    vid
+                        .play()
+                        .then(() => {
+                            startIntroOverlapMonitor(vid);
+                        })
+                        .catch(() => {
+                            // Last-resort fallback only if even muted autoplay is blocked
+                            if (startBtn) startBtn.classList.remove("hidden");
+                            if (statusMsg) {
+                                statusMsg.innerHTML =
+                                    'Tap <strong>▶ Play With Sound</strong> to start Srushtiii\'s Netflix intro.';
+                            }
+                            if (overlay) {
+                                overlay.classList.remove("hidden");
+                                overlay.classList.add("flex");
+                            }
+                        });
                 });
         }
 
@@ -1846,15 +1864,19 @@
             const heading = document.getElementById("whos-watching-heading");
 
             if (isManagingProfiles) {
-                btn.textContent = "Done";
-                btn.classList.add("bg-white", "text-black", "border-white");
-                banner.classList.remove("hidden");
-                heading.textContent = "Manage Milestones:";
+                if (btn) {
+                    btn.textContent = "Done";
+                    btn.classList.add("bg-white", "text-black", "border-white");
+                }
+                if (banner) banner.classList.remove("hidden");
+                if (heading) heading.textContent = "Manage Birthday Cards:";
             } else {
-                btn.textContent = "Manage Profiles";
-                btn.classList.remove("bg-white", "text-black", "border-white");
-                banner.classList.add("hidden");
-                heading.textContent = "Who's watching?";
+                if (btn) {
+                    btn.textContent = "Manage Profiles";
+                    btn.classList.remove("bg-white", "text-black", "border-white");
+                }
+                if (banner) banner.classList.add("hidden");
+                if (heading) heading.textContent = "It's Srushtiii's Day!";
             }
             renderProfiles();
         }
@@ -1868,7 +1890,11 @@
             <div class="profile-avatar relative w-full aspect-[16/10] rounded-2xl overflow-hidden border-2 ${isManagingProfiles ? "border-[#E50914]/80" : "border-white/15"
                         } transition-all duration-300 shadow-2xl bg-neutral-900">
               <img src="${p.avatar}" alt="${p.name}" class="w-full h-full object-cover ${isManagingProfiles ? "brightness-75" : ""}" />
-              <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+              <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent"></div>
+              ${p.subtitle
+                            ? `<span class="absolute bottom-2 left-2.5 right-2.5 text-[10px] font-bold uppercase tracking-wider text-white/90 truncate drop-shadow">${p.subtitle}</span>`
+                            : ""
+                        }
               ${isManagingProfiles
                             ? `<div class="absolute inset-0 flex items-center justify-center bg-black/40 backdrop-blur-xs">
                        <span class="text-xs font-bold uppercase tracking-wider bg-black/80 text-white px-3 py-1.5 rounded-full border border-white/25">✏️ Rename</span>
@@ -1890,7 +1916,7 @@
             if (!found) return;
 
             if (isManagingProfiles) {
-                const updated = window.prompt("Rename milestone profile:", found.name);
+                const updated = window.prompt("Rename profile:", found.name);
                 if (updated && updated.trim()) {
                     found.name = updated.trim();
                     renderProfiles();
@@ -1907,6 +1933,7 @@
             const mainApp = document.getElementById("main-app");
             mainApp.classList.remove("hidden");
 
+            ensureBackgroundMusicPlaying();
             hydrateHero();
             renderNowOnNetflix();
             renderRows();
