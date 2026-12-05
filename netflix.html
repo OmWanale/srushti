@@ -42,6 +42,10 @@
             -webkit-tap-highlight-color: transparent;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             background-color: #0b0b0c;
             color: #ffffff;
@@ -2154,38 +2158,20 @@
             return items;
         }
 
-        function syncNavbarViewLayout(isFilteredView) {
-            const heroSection = document.getElementById("hero-section");
-            const showcaseSection = document.getElementById("full-video-showcase");
-            const rowsContainer = document.getElementById("rows-container");
-
-            if (heroSection) {
-                heroSection.classList.toggle("hidden", isFilteredView);
-            }
-            if (showcaseSection) {
-                showcaseSection.classList.toggle("hidden", isFilteredView);
-            }
-            if (rowsContainer) {
-                rowsContainer.classList.toggle("pt-24", isFilteredView);
-                rowsContainer.classList.toggle("sm:pt-28", isFilteredView);
-                rowsContainer.classList.toggle("pt-6", !isFilteredView);
-                rowsContainer.classList.toggle("sm:pt-10", !isFilteredView);
-            }
-
-            if (!isFilteredView) {
-                const bgVid = document.getElementById("hero-bg-video");
-                const showcaseVid = document.getElementById("showcase-full-video");
-                if (bgVid && CONFIG.heroVideoBackground) bgVid.play().catch(() => { });
-                if (showcaseVid && CONFIG.fullSectionVideo) showcaseVid.play().catch(() => { });
-            }
+        function smoothScrollToElement(el) {
+            if (!el || typeof window.scrollTo !== "function") return;
+            const navbar = document.getElementById("navbar");
+            const navOffset = (navbar && navbar.offsetHeight ? navbar.offsetHeight : 72) + 12;
+            const rect = el.getBoundingClientRect ? el.getBoundingClientRect() : { top: 0 };
+            const currentY = window.scrollY || 0;
+            const targetTop = Math.max(0, rect.top + currentY - navOffset);
+            window.scrollTo({ top: targetTop, behavior: "smooth" });
         }
 
         function renderRows() {
             const container = document.getElementById("rows-container");
             const query = searchQuery.trim().toLowerCase();
             const isFilteredView = currentFilter !== "all" || query !== "";
-
-            syncNavbarViewLayout(isFilteredView);
 
             let headerHtml = "";
             let rowsHtml = "";
@@ -2380,16 +2366,26 @@
                 if (input) input.value = "";
             }
             filterCategory(category);
-            if (typeof window.scrollTo === "function") {
-                window.scrollTo({ top: 0, behavior: "smooth" });
+            if (category === "all") {
+                if (typeof window.scrollTo === "function") {
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                }
+            } else {
+                smoothScrollToElement(document.getElementById("rows-container"));
             }
         }
 
         function handleSearch(val) {
             searchQuery = val;
             renderRows();
-            if (val.trim() && typeof window.scrollTo === "function") {
-                window.scrollTo({ top: 0, behavior: "smooth" });
+            if (val.trim()) {
+                const rowsContainer = document.getElementById("rows-container");
+                const navbar = document.getElementById("navbar");
+                const navOffset = (navbar && navbar.offsetHeight ? navbar.offsetHeight : 72) + 12;
+                const rect = rowsContainer && rowsContainer.getBoundingClientRect ? rowsContainer.getBoundingClientRect() : null;
+                if (rowsContainer && (!rect || rect.top > navOffset + 40 || rect.bottom < navOffset)) {
+                    smoothScrollToElement(rowsContainer);
+                }
             }
         }
 
