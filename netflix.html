@@ -1,0 +1,2557 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NETFLIX — Happy Birthday, Srushtiii</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Bebas Neue (Authentic Netflix display feel) + Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        netflixRed: '#E50914',
+                        netflixRedDark: '#B20710',
+                        netflixBlack: '#141414',
+                        netflixCard: '#181818',
+                        netflixHover: '#222222'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Bebas Neue', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* Custom Netflix 2025/2026 Redesign Styling & Animations */
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #0b0b0c;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            margin: 0;
+        }
+
+        /* Hide scrollbars on horizontal carousels while keeping smooth scroll */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Modern Frosted Glass & Ambient Depth */
+        .nf-glass-pill {
+            background: rgba(18, 18, 22, 0.65);
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+        }
+
+        .nf-modern-surface {
+            background: linear-gradient(145deg, rgba(28, 28, 34, 0.85), rgba(16, 16, 20, 0.95));
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Ambient Hero Edge & Radial Glow */
+        .hero-ambient-glow {
+            background:
+                radial-gradient(circle at 18% 30%, rgba(229, 9, 20, 0.25), transparent 55%),
+                radial-gradient(circle at 82% 20%, rgba(255, 255, 255, 0.06), transparent 45%);
+        }
+
+        /* Authentic 3D Netflix 'N' Ribbon Animation */
+        /* Hero Vignette Gradients (Deep Obsidian Blend) */
+        .hero-vignette-bottom {
+            background: linear-gradient(180deg,
+                    rgba(11, 11, 12, 0.15) 0%,
+                    rgba(11, 11, 12, 0.2) 45%,
+                    rgba(11, 11, 12, 0.85) 80%,
+                    #0b0b0c 100%);
+        }
+
+        .hero-vignette-left {
+            background: linear-gradient(90deg,
+                    rgba(11, 11, 12, 0.92) 0%,
+                    rgba(11, 11, 12, 0.55) 42%,
+                    rgba(11, 11, 12, 0.08) 76%,
+                    rgba(11, 11, 12, 0) 100%);
+        }
+
+        /* Modern Cinema Card Hover Physics */
+        .nf-card {
+            transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.38s ease, border-color 0.3s ease;
+        }
+
+        .nf-card:hover {
+            transform: scale(1.06) translateY(-8px);
+            box-shadow: 0 28px 56px -12px rgba(0, 0, 0, 0.92), 0 0 0 1px rgba(255, 255, 255, 0.28);
+            z-index: 30;
+        }
+
+        /* Top 10 Large Outline Rank Numbers */
+        .top10-number {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 7.5rem;
+            line-height: 0.78;
+            color: #0b0b0c;
+            -webkit-text-stroke: 2.5px rgba(255, 255, 255, 0.45);
+            text-shadow: 0 10px 30px rgba(0, 0, 0, 0.9);
+            user-select: none;
+        }
+
+        @media (min-width: 640px) {
+            .top10-number {
+                font-size: 9.5rem;
+            }
+        }
+
+        /* Modal Fade & Scale */
+        @keyframes modalReveal {
+            from {
+                opacity: 0;
+                transform: scale(0.95) translateY(16px);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .animate-modal {
+            animation: modalReveal 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Modern Profile Card Hover */
+        .profile-box:hover .profile-avatar {
+            border-color: rgba(255, 255, 255, 0.9);
+            transform: scale(1.05) translateY(-4px);
+            box-shadow: 0 20px 40px rgba(229, 9, 20, 0.25);
+        }
+
+        .profile-box:hover .profile-name {
+            color: #ffffff;
+        }
+
+        /* Active Nav Underline Indicator */
+        .nav-active-dot {
+            position: relative;
+        }
+
+        .nav-active-dot::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 16px;
+            height: 2.5px;
+            border-radius: 9999px;
+            background-color: #E50914;
+        }
+
+        @media (min-width: 768px) {
+            .netflix-n-wrapper {
+                width: 210px;
+                height: 360px;
+            }
+        }
+
+        .n-bar-left {
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 28%;
+            height: 0%;
+            background: linear-gradient(180deg, #b20710 0%, #e50914 40%, #9b060e 100%);
+            box-shadow: 0 0 35px rgba(229, 9, 20, 0.45);
+            animation: drawBarUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+        }
+
+        .n-bar-right {
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            width: 28%;
+            height: 0%;
+            background: linear-gradient(180deg, #b20710 0%, #e50914 40%, #9b060e 100%);
+            box-shadow: 0 0 35px rgba(229, 9, 20, 0.45);
+            animation: drawBarUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.85s forwards;
+        }
+
+        .n-bar-diagonal {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 28%;
+            height: 0%;
+            background: linear-gradient(135deg, #ff1e27 0%, #e50914 55%, #b20710 100%);
+            transform-origin: top left;
+            transform: skewX(21.8deg);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.85), 0 0 40px rgba(229, 9, 20, 0.65);
+            z-index: 2;
+            animation: drawDiagonalDown 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.5s forwards;
+        }
+
+        @media (min-width: 768px) {
+            .n-bar-diagonal {
+                transform: skewX(22.2deg);
+            }
+        }
+
+        @keyframes drawBarUp {
+            0% {
+                height: 0%;
+                opacity: 0.4;
+            }
+
+            100% {
+                height: 100%;
+                opacity: 1;
+            }
+        }
+
+        @keyframes drawDiagonalDown {
+            0% {
+                height: 0%;
+                opacity: 0.5;
+            }
+
+            100% {
+                height: 100%;
+                opacity: 1;
+            }
+        }
+
+        @keyframes netflixZoomSequence {
+            0% {
+                transform: scale(0.85);
+                opacity: 0;
+            }
+
+            12% {
+                transform: scale(0.95);
+                opacity: 1;
+            }
+
+            55% {
+                transform: scale(1.04);
+                filter: drop-shadow(0 0 28px rgba(229, 9, 20, 0.6));
+                opacity: 1;
+            }
+
+            85% {
+                transform: scale(4.5);
+                filter: drop-shadow(0 0 80px rgba(229, 9, 20, 0.95));
+                opacity: 0.9;
+            }
+
+            100% {
+                transform: scale(14);
+                opacity: 0;
+            }
+        }
+
+        /* Hero Vignette Gradients (2026 Deep Obsidian Blend) */
+        .hero-vignette-bottom {
+            background: linear-gradient(180deg,
+                    rgba(11, 11, 12, 0) 0%,
+                    rgba(11, 11, 12, 0.25) 48%,
+                    rgba(11, 11, 12, 0.88) 82%,
+                    #0b0b0c 100%);
+        }
+
+        .hero-vignette-left {
+            background: linear-gradient(90deg,
+                    rgba(11, 11, 12, 0.94) 0%,
+                    rgba(11, 11, 12, 0.62) 40%,
+                    rgba(11, 11, 12, 0.12) 74%,
+                    rgba(11, 11, 12, 0) 100%);
+        }
+
+        /* New Netflix Expanded Hover Card Physics */
+        .nf-card {
+            transition: transform 0.34s cubic-bezier(0.2, 0.9, 0.2, 1), box-shadow 0.34s ease, border-color 0.25s ease;
+        }
+
+        .nf-card:hover {
+            transform: scale(1.08) translateY(-6px);
+            box-shadow: 0 22px 48px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.28);
+            z-index: 30;
+        }
+
+        /* Top 10 Large Outline Rank Numbers */
+        .top10-number {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 7.5rem;
+            line-height: 0.78;
+            color: #0b0b0c;
+            -webkit-text-stroke: 3px rgba(255, 255, 255, 0.55);
+            text-shadow: 0 8px 24px rgba(0, 0, 0, 0.85);
+            user-select: none;
+        }
+
+        @media (min-width: 640px) {
+            .top10-number {
+                font-size: 9.2rem;
+            }
+        }
+
+        /* Modal Fade & Scale */
+        @keyframes modalReveal {
+            from {
+                opacity: 0;
+                transform: scale(0.94) translateY(14px);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .animate-modal {
+            animation: modalReveal 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Profile Card Zoom */
+        .profile-box:hover .profile-avatar {
+            border-color: #ffffff;
+            transform: scale(1.04);
+        }
+
+        .profile-box:hover .profile-name {
+            color: #ffffff;
+        }
+
+        /* Subtle Ken-Burns motion on active photo in theater */
+        @keyframes subtleKenBurns {
+            0% {
+                transform: scale(1);
+            }
+
+            100% {
+                transform: scale(1.06);
+            }
+        }
+
+        .photo-motion {
+            animation: subtleKenBurns 12s ease-in-out infinite alternate;
+        }
+    </style>
+</head>
+
+<body class="bg-[#0b0b0c] text-white antialiased selection:bg-[#E50914] selection:text-white">
+
+    <!-- Persistent Continuous Background Soundtrack (Overlaps final 1s of Netflix Tudum intro and stays on) -->
+    <audio id="bg-music" src="background-music.m4a" loop preload="auto"></audio>
+
+    <!-- Fallback Autoplay Unlock Pill (shown only if browser blocks audio after intro without prior gesture) -->
+    <button id="bg-music-unlock-pill" onclick="ensureBackgroundMusicPlaying()"
+        class="hidden fixed bottom-5 left-5 z-[125] nf-glass-pill hover:bg-white/20 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-2xl transition items-center gap-2 border border-[#E50914]/50 animate-pulse">
+        <span>🎵</span>
+        <span>Tap to start background music</span>
+    </button>
+
+    <!-- ===================================================================== -->
+    <!-- 1. ORIGINAL NETFLIX INTRO VIDEO SCREEN (PLAYS FIRST WITH SOUND ON)    -->
+    <!-- ===================================================================== -->
+    <div id="intro-screen"
+        class="fixed inset-0 z-[100] bg-black flex flex-col items-center justify-center overflow-hidden select-none">
+        <!-- Your Attached 1080p MP4 Intro Video -->
+        <video id="original-intro-video" class="w-full h-full object-contain bg-black"
+            src="vd6s.net_Netflix_New_Logo_Animation_2019_1080p.mp4" playsinline preload="auto"></video>
+
+        <!-- Center Play Prompt (Shows if browser blocks autoplay on initial load) -->
+        <div id="intro-play-overlay"
+            onclick="if (event.target === this && !document.getElementById('intro-start-btn')?.classList.contains('hidden')) manualStartIntroVideo()"
+            class="hidden absolute inset-0 z-10 bg-black/85 backdrop-blur-sm flex-col items-center justify-center gap-4 px-4 text-center">
+            <div
+                class="font-display text-6xl sm:text-7xl text-[#E50914] tracking-wider drop-shadow-[0_0_25px_rgba(229,9,20,0.6)]">
+                NETFLIX</div>
+            <p id="intro-status-msg" class="text-xs sm:text-sm text-neutral-300 max-w-md">
+                Tap below to start the Netflix intro with full audio.
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-3 mt-1">
+                <button id="intro-start-btn" onclick="manualStartIntroVideo()"
+                    class="bg-[#E50914] hover:bg-[#B20710] text-white font-bold text-xs sm:text-sm px-6 py-3 rounded-full shadow-lg transition flex items-center gap-2">
+                    <span>▶ Play With Sound</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Subtle Corner Sound Toggle & Skip -->
+        <div class="absolute bottom-6 right-6 sm:bottom-8 sm:right-10 flex items-center gap-3 z-20">
+            <button id="sound-trigger-btn" onclick="enableIntroAudio()"
+                class="nf-glass-pill hover:bg-white/20 text-xs text-neutral-200 px-3.5 py-2 rounded-full transition flex items-center gap-1.5">
+                <span id="intro-sound-icon">🔊</span>
+                <span id="intro-sound-label">Sound On</span>
+            </button>
+            <button data-skip-intro onclick="finishIntro()" class="text-xs text-neutral-400 hover:text-white px-3 py-2 transition">
+                Skip ›
+            </button>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 2. "WHO'S WATCHING?" MILESTONE PROFILE GATE                           -->
+    <!-- ===================================================================== -->
+    <div id="profile-screen"
+        class="fixed inset-0 z-[90] hidden flex-col items-center justify-center bg-[#0b0b0c] px-4 py-10 overflow-y-auto">
+        <!-- Ambient Radial Glow -->
+        <div
+            class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,rgba(229,9,20,0.14),transparent_60%)]">
+        </div>
+
+        <!-- Top-Left NETFLIX Wordmark -->
+        <div class="absolute top-6 left-6 sm:top-8 sm:left-12 z-10">
+            <span class="font-display text-3xl sm:text-4xl tracking-wider text-[#E50914] select-none">NETFLIX</span>
+        </div>
+
+        <div class="relative z-10 max-w-4xl w-full text-center my-auto">
+            <span class="inline-block text-[11px] font-bold tracking-[0.28em] uppercase text-neutral-400 mb-3">SELECT
+                CHAPTER</span>
+            <h1 id="whos-watching-heading"
+                class="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white mb-2 sm:mb-3">
+                Who's watching?
+            </h1>
+            <p id="profile-manage-banner" class="hidden text-xs sm:text-sm text-[#E50914] font-semibold mb-4">
+                Tap any milestone card below to rename it
+            </p>
+
+            <!-- Milestone Profile Cards Grid -->
+            <div id="profiles-grid"
+                class="grid grid-cols-2 sm:grid-cols-4 gap-5 sm:gap-7 max-w-3xl mx-auto mt-7 sm:mt-10 mb-10 sm:mb-12">
+                <!-- Injected dynamically via renderProfiles() -->
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-3.5">
+                <button id="manage-profiles-btn" onclick="toggleManageProfiles()"
+                    class="border border-white/25 hover:border-white text-neutral-300 hover:text-white text-xs font-semibold tracking-[0.2em] uppercase px-7 py-3 rounded-full transition">
+                    Manage Profiles
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 3. MAIN NETFLIX BROWSE INTERFACE (MODERN CINEMA UI)                   -->
+    <!-- ===================================================================== -->
+    <div id="main-app" class="hidden min-h-screen flex flex-col bg-[#0b0b0c]">
+
+        <!-- MODERN CLEAN TOP BAR -->
+        <header id="navbar"
+            class="fixed top-0 inset-x-0 z-50 bg-gradient-to-b from-[#0b0b0c]/95 via-[#0b0b0c]/85 to-transparent backdrop-blur-md py-4 sm:py-5 px-5 sm:px-10 transition-all duration-300">
+            <div class="max-w-[1600px] mx-auto flex items-center justify-between gap-4">
+                <!-- Left Brand Mark + Clean Text Links -->
+                <div class="flex items-center gap-7 sm:gap-10">
+                    <a href="#" onclick="resetFilter(); return false;" class="flex items-center select-none">
+                        <span
+                            class="font-display text-3xl sm:text-4xl tracking-wider text-[#E50914] leading-none">NETFLIX</span>
+                    </a>
+
+                    <!-- Clean Flat Text Navigation -->
+                    <nav class="flex items-center gap-4 sm:gap-7 text-xs sm:text-sm font-medium whitespace-nowrap overflow-x-auto no-scrollbar">
+                        <button onclick="setActiveNav(this, 'all')"
+                            class="nav-pill-btn nav-active-dot text-white font-semibold transition">Home</button>
+                        <button onclick="setActiveNav(this, 'video')"
+                            class="nav-pill-btn text-neutral-400 hover:text-white transition">Shows & Reels</button>
+                        <button onclick="setActiveNav(this, 'photo')"
+                            class="nav-pill-btn text-neutral-400 hover:text-white transition">Photos</button>
+                        <button onclick="setActiveNav(this, 'favorites')"
+                            class="nav-pill-btn inline-flex text-neutral-400 hover:text-white transition">My
+                            List</button>
+                        <button onclick="openBirthdayLetterModal()"
+                            class="nav-pill-btn text-neutral-400 hover:text-white transition">Note 💌</button>
+                    </nav>
+                </div>
+
+                <!-- Right Controls: Modern Search + Customize + Profile -->
+                <div class="flex items-center gap-3">
+                    <!-- Search Input -->
+                    <div
+                        class="flex items-center bg-white/[0.06] hover:bg-white/[0.1] border border-white/10 focus-within:border-white/30 rounded-full px-3.5 py-1.5 transition">
+                        <svg class="w-4 h-4 text-neutral-400 shrink-0" fill="none" stroke="currentColor"
+                            stroke-width="2" viewBox="0 0 24 24">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.3-4.3"></path>
+                        </svg>
+                        <input id="search-input" type="text" oninput="handleSearch(this.value)"
+                            placeholder="Search memories..."
+                            class="bg-transparent text-xs sm:text-sm text-white placeholder-neutral-400 pl-2 w-20 sm:w-32 focus:w-36 sm:focus:w-48 outline-none transition-all" />
+                    </div>
+
+                    <!-- Replay Intro -->
+                    <button onclick="replayIntro()" title="Replay N Intro"
+                        class="flex bg-white/[0.06] hover:bg-white/[0.14] text-neutral-200 hover:text-white text-sm w-9 h-9 rounded-full border border-white/10 items-center justify-center transition">
+                        🎬
+                    </button>
+
+                    <!-- Active Milestone Profile -->
+                    <button onclick="switchProfile()" title="Switch Profile"
+                        class="flex items-center gap-2.5 bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 rounded-full pr-3 pl-1 py-1 transition">
+                        <img id="nav-avatar" src="" alt="Profile" class="w-7 h-7 rounded-full object-cover" />
+                        <span id="active-milestone-label"
+                            class="hidden xl:inline text-xs font-semibold text-neutral-200">1 Month</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- STAGE 1: MODERN NETFLIX CINEMA HERO + LAYERED "NOW ON NETFLIX" CARDS -->
+        <section id="hero-section"
+            class="relative w-full min-h-[92vh] sm:min-h-[96vh] flex flex-col justify-end overflow-hidden pt-24">
+
+            <!-- Full-Bleed Live Background Video, Ambient Canvas & Fallback Image -->
+            <canvas id="hero-ambient-canvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+            <video id="hero-bg-video" class="absolute inset-0 w-full h-full object-cover object-center" autoplay muted
+                loop playsinline preload="auto" src="hero-opening.mp4"></video>
+            <img id="hero-bg-img" src="" alt="Featured Memory"
+                class="hidden absolute inset-0 w-full h-full object-cover object-center" />
+
+            <!-- New Netflix Ambient Glow & Vignettes -->
+            <div class="absolute inset-0 hero-ambient-glow pointer-events-none"></div>
+            <div class="absolute inset-0 hero-vignette-left"></div>
+            <div class="absolute inset-0 hero-vignette-bottom"></div>
+
+            <!-- Top-Right Subtle Video Ambient Control -->
+            <div class="relative z-20 max-w-[1600px] w-full mx-auto px-4 sm:px-8 md:px-12 flex justify-end mb-2">
+                <button id="bg-video-sound-btn" onclick="toggleHeroBackgroundAudio()"
+                    title="Toggle Background Video Sound"
+                    class="nf-glass-pill flex items-center gap-1.5 text-xs text-neutral-200 hover:text-white px-3.5 py-1.5 rounded-full transition">
+                    <span id="bg-video-sound-icon">🔇</span>
+                    <span id="bg-video-sound-text" class="hidden sm:inline">BG Audio</span>
+                </button>
+            </div>
+
+            <!-- Hero Content Container -->
+            <div class="relative z-10 max-w-[1600px] w-full mx-auto px-5 sm:px-10 md:px-14 pb-7 sm:pb-9">
+                <div class="max-w-2xl">
+                    <!-- Modern Series Badge -->
+                    <div
+                        class="inline-flex items-center gap-2.5 bg-white/[0.08] backdrop-blur-xl border border-white/15 px-3.5 py-1.5 rounded-full mb-4">
+                        <span class="font-display text-lg text-[#E50914] leading-none">N</span>
+                        <span class="text-[11px] font-bold tracking-[0.22em] text-neutral-200 uppercase">BIRTHDAY
+                            SERIES</span>
+                        <span class="w-1 h-1 rounded-full bg-neutral-400"></span>
+                        <span class="text-[11px] font-bold text-[#46d369]">#1 Today</span>
+                    </div>
+
+                    <!-- Hero Title -->
+                    <h1 id="hero-title"
+                        class="font-display text-5xl sm:text-7xl md:text-8xl tracking-wide text-white leading-[0.9] drop-shadow-2xl mb-4">
+                        HAPPY BIRTHDAY, SRUSHTIII
+                    </h1>
+
+                    <!-- Modern Metadata Tags -->
+                    <div class="flex flex-wrap items-center gap-2.5 text-xs sm:text-sm font-medium mb-4">
+                        <span class="text-[#46d369] font-bold">99% Match</span>
+                        <span class="text-neutral-500">•</span>
+                        <span id="hero-year" class="text-neutral-200">2026</span>
+                        <span class="text-neutral-500">•</span>
+                        <span id="hero-seasons" class="text-neutral-200">All Milestones</span>
+                        <span
+                            class="bg-white/10 backdrop-blur-md border border-white/15 px-2.5 py-0.5 text-[11px] font-semibold text-white rounded-md">4K
+                            HDR</span>
+                        <span
+                            class="bg-white/10 backdrop-blur-md border border-white/15 px-2.5 py-0.5 text-[11px] font-semibold text-white rounded-md">Dolby
+                            Atmos</span>
+                    </div>
+
+                    <!-- Heartfelt Synopsis -->
+                    <p id="hero-description"
+                        class="text-sm sm:text-base md:text-lg text-neutral-200/90 font-normal leading-relaxed line-clamp-2 sm:line-clamp-3 mb-6 drop-shadow-md">
+                        An unforgettable blockbuster celebration honoring the brightest soul, loudest laugh, and main
+                        character energy of every room. Starring you in your best chapter yet.
+                    </p>
+
+                    <!-- Modern Action Buttons -->
+                    <div class="flex flex-wrap items-center gap-3.5">
+                        <button onclick="playFeaturedHero()"
+                            class="flex items-center justify-center gap-2.5 bg-white hover:bg-neutral-200 active:scale-95 text-black font-bold text-sm sm:text-base px-8 sm:px-10 py-3.5 rounded-full transition shadow-[0_12px_32px_rgba(255,255,255,0.2)]">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                                <path d="M5 3l14 9-14 9V3z"></path>
+                            </svg>
+                            <span>Play</span>
+                        </button>
+
+                        <button onclick="openBirthdayLetterModal()"
+                            class="nf-glass-pill flex items-center justify-center gap-2.5 hover:bg-white/15 active:scale-95 text-white font-semibold text-sm sm:text-base px-7 sm:px-8 py-3.5 rounded-full transition">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M12 16v-4M12 8h.01"></path>
+                            </svg>
+                            <span>More Info</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LAYERED "NOW ON NETFLIX" CARDS DIRECTLY OVER LOWER BACKGROUND VIDEO -->
+            <div class="relative z-20 w-full pt-2 pb-10 sm:pb-12">
+                <div class="max-w-[1600px] mx-auto px-5 sm:px-10 md:px-14 mb-3 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <h2 class="text-base sm:text-lg md:text-xl font-bold text-white tracking-tight drop-shadow">
+                            Now on Netflix
+                        </h2>
+                        <span
+                            class="text-[10px] font-bold uppercase tracking-widest bg-[#E50914] text-white px-2.5 py-0.5 rounded-full shadow">Tap
+                            to Play</span>
+                    </div>
+                    <div class="hidden sm:flex items-center gap-2">
+                        <button onclick="scrollNowOnNetflix(-1)" aria-label="Scroll left"
+                            class="nf-glass-pill w-9 h-9 rounded-full hover:bg-white hover:text-black text-white flex items-center justify-center text-base transition">‹</button>
+                        <button onclick="scrollNowOnNetflix(1)" aria-label="Scroll right"
+                            class="nf-glass-pill w-9 h-9 rounded-full hover:bg-white hover:text-black text-white flex items-center justify-center text-base transition">›</button>
+                    </div>
+                </div>
+
+                <div id="now-on-netflix-strip"
+                    class="flex items-stretch gap-4 sm:gap-5 overflow-x-auto no-scrollbar px-5 sm:px-10 md:px-14 py-2 scroll-smooth">
+                    <!-- Populated dynamically with styled cards layered over the background video -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- STAGE 2: FULL-VIEWPORT UNINTERRUPTED FEATURE VIDEO SECTION (ON SCROLL) -->
+        <!-- ===================================================================== -->
+        <section id="full-video-showcase"
+            class="relative w-full h-[85vh] sm:h-screen bg-black overflow-hidden select-none">
+            <video id="showcase-full-video" class="w-full h-full object-cover object-center" autoplay muted loop
+                playsinline preload="auto" src="hero-opening.mp4"></video>
+
+            <!-- Seamless Obsidian Top & Bottom Gradients -->
+            <div
+                class="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#0b0b0c] to-transparent">
+            </div>
+            <div
+                class="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#0b0b0c] to-transparent">
+            </div>
+
+            <!-- Minimal Frosted Corner Controls -->
+            <div class="absolute bottom-6 right-6 sm:bottom-10 sm:right-12 z-20 flex items-center gap-2.5">
+                <button onclick="toggleShowcaseVideoAudio()"
+                    class="nf-glass-pill flex items-center gap-1.5 hover:bg-white/20 text-white text-xs sm:text-sm font-medium px-4 py-2 rounded-full transition">
+                    <span id="showcase-sound-icon">🔇</span>
+                    <span id="showcase-sound-label">Unmute</span>
+                </button>
+                <button onclick="openShowcaseInTheater()" title="Watch with Full Controls"
+                    class="nf-glass-pill w-10 h-10 rounded-full hover:bg-[#E50914] text-white flex items-center justify-center transition">
+                    ⛶
+                </button>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- STAGE 3: NEW NETFLIX CONTENT ROWS (TOP 10, BLOCKBUSTERS, MEMORIES)    -->
+        <!-- ===================================================================== -->
+        <main id="rows-container" class="relative z-20 pt-6 sm:pt-10 pb-20 space-y-10 sm:space-y-14">
+            <!-- Rows are dynamically injected here -->
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="border-t border-white/10 py-10 px-4 sm:px-8 md:px-12 text-neutral-500 text-xs sm:text-sm">
+            <div class="max-w-[1600px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <span class="font-display text-2xl text-[#E50914]">NETFLIX</span>
+                    <span>Birthday Edition • Made with ❤️ just for <strong id="footer-name"
+                            class="text-neutral-300">Srushtiii</strong></span>
+                </div>
+                <div class="flex items-center gap-5">
+                    <button onclick="openBirthdayLetterModal()" class="hover:text-neutral-300 transition">Read Birthday
+                        Letter</button>
+                    <button onclick="replayIntro()" class="hover:text-neutral-300 transition">Replay "N" Intro</button>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 4. NETFLIX VIDEO & PHOTO THEATER MODAL (PLAYS WHEN CLICKED)           -->
+    <!-- ===================================================================== -->
+    <div id="player-modal"
+        class="fixed inset-0 z-[110] hidden items-center justify-center bg-black/85 backdrop-blur-md p-2 sm:p-6 overflow-y-auto">
+        <div
+            class="relative w-full max-w-4xl nf-modern-surface rounded-2xl overflow-hidden shadow-2xl animate-modal my-auto">
+
+            <!-- Top Close Button -->
+            <button onclick="closePlayerModal()" aria-label="Close player"
+                class="absolute top-4 right-4 z-30 w-10 h-10 rounded-full bg-black/70 backdrop-blur-md hover:bg-white hover:text-black text-white flex items-center justify-center border border-white/15 transition">
+                ✕
+            </button>
+
+            <!-- Media Stage (Video Player OR Photo Showcase) -->
+            <div class="relative w-full aspect-video bg-black flex items-center justify-center overflow-hidden">
+                <!-- HTML5 Video Player -->
+                <video id="modal-video" class="hidden w-full h-full object-contain bg-black" controls
+                    playsinline></video>
+
+                <!-- High-Res Photo Viewer -->
+                <img id="modal-image" src="" alt="Memory Preview"
+                    class="hidden w-full h-full object-contain bg-black photo-motion" />
+
+                <!-- Subtle Gradient at bottom of media -->
+                <div
+                    class="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#181818] to-transparent">
+                </div>
+            </div>
+
+            <!-- Netflix Metadata & Story Details -->
+            <div class="p-5 sm:p-8 pt-3 sm:pt-4">
+                <div class="flex flex-wrap items-start justify-between gap-4 mb-4">
+                    <div>
+                        <div
+                            class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#E50914] mb-1">
+                            <span id="modal-badge">EPISODE 1</span>
+                            <span class="text-neutral-500">•</span>
+                            <span id="modal-date" class="text-neutral-400">2026</span>
+                        </div>
+                        <h2 id="modal-title" class="text-2xl sm:text-3xl font-bold text-white">Memory Title</h2>
+                    </div>
+
+                    <!-- Action Controls: Like & Next -->
+                    <div class="flex items-center gap-2.5">
+                        <button id="modal-like-btn" onclick="toggleCurrentLike()"
+                            class="flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-sm font-medium transition">
+                            <span id="modal-like-icon">🤍</span>
+                            <span id="modal-like-text">My List</span>
+                        </button>
+
+                        <button onclick="playNextItem()"
+                            class="flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-black hover:bg-neutral-200 text-sm font-bold transition">
+                            <span>Next</span>
+                            <span>⏭</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Match Tags -->
+                <div class="flex flex-wrap items-center gap-2.5 text-xs sm:text-sm mb-4">
+                    <span class="text-[#46d369] font-bold">100% Iconic</span>
+                    <span id="modal-location" class="text-neutral-300 bg-white/10 px-2.5 py-0.5 rounded">📍 Core
+                        Memory</span>
+                    <span id="modal-type-tag"
+                        class="border border-neutral-600 text-neutral-300 px-2 py-0.5 rounded text-xs uppercase">HD</span>
+                </div>
+
+                <!-- Personal Caption / Story -->
+                <p id="modal-caption" class="text-neutral-200 text-sm sm:text-base leading-relaxed">
+                    Story caption goes here.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 5. HEARTFELT BIRTHDAY LETTER MODAL ("MORE INFO")                      -->
+    <!-- ===================================================================== -->
+    <div id="letter-modal"
+        class="fixed inset-0 z-[115] hidden items-center justify-center bg-black/85 backdrop-blur-md p-4 overflow-y-auto">
+        <div
+            class="relative w-full max-w-2xl nf-modern-surface rounded-2xl p-6 sm:p-10 shadow-2xl animate-modal my-auto">
+            <button onclick="closeLetterModal()"
+                class="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/10 hover:bg-white hover:text-black flex items-center justify-center transition">
+                ✕
+            </button>
+
+            <div class="flex items-center gap-2 mb-2">
+                <span class="font-display text-2xl text-[#E50914]">N</span>
+                <span class="text-xs font-bold tracking-[0.25em] text-neutral-400 uppercase">DIRECTOR'S CUT • BIRTHDAY
+                    NOTE</span>
+            </div>
+
+            <h2 id="letter-heading" class="text-2xl sm:text-3xl font-bold text-white mb-4">
+                To My Favorite Person on Earth 🎂
+            </h2>
+
+            <div id="letter-body"
+                class="space-y-4 text-neutral-200 text-sm sm:text-base leading-relaxed whitespace-pre-line">
+            </div>
+
+            <div class="mt-8 pt-5 border-t border-white/10 flex items-center justify-between">
+                <span class="text-xs text-neutral-400">Starring: <strong id="letter-star" class="text-white">Srushtiii</strong></span>
+                <button onclick="closeLetterModal(); playFeaturedHero();"
+                    class="bg-[#E50914] hover:bg-[#B20710] text-white font-bold text-sm px-5 py-2.5 rounded transition">
+                    ▶ Watch Birthday Reel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 6. CONFIGURATION & APPLICATION LOGIC                                  -->
+    <!-- ===================================================================== -->
+    <script>
+        /**
+         * =========================================================================
+         * PERMANENT CONFIGURATION — BIRTHDAY GIFT MEDIA & MESSAGES
+         * =========================================================================
+         */
+        const CONFIG = {
+            herName: "Srushtiii",
+            heroTitle: "HAPPY BIRTHDAY, SRUSHTIII",
+            heroYear: "2026",
+            heroSeasons: "All Milestones",
+            // Your attached 1080p Netflix intro video file (keep in same folder as netflix.html)
+            introVideoSrc: "vd6s.net_Netflix_New_Logo_Animation_2019_1080p.mp4",
+            // Attached background music (starts 1s before intro finishes and stays on continuously)
+            backgroundAudioSrc: "background-music.m4a",
+            // Optional fallback hero image (unused while permanent opening video plays)
+            heroImage: "",
+            // Permanent live looping video playing behind the opening Netflix Hero section
+            heroVideoBackground: "hero-opening.mp4",
+            // Full-screen uninterrupted video section directly below the hero when scrolling down
+            fullSectionVideo: "hero-opening.mp4",
+            // Featured video that plays when clicking the Hero "Play" button
+            featuredSpecialVideo: {
+                id: "hero-special",
+                title: "The Birthday Special: Opening Tribute",
+                type: "video",
+                src: "hero-opening.mp4",
+                thumbnail: "",
+                date: "Birthday Premiere",
+                location: "Main Stage",
+                badge: "NETFLIX ORIGINAL",
+                caption: "From endless late-night talks to spontaneous adventures and uncontrollable laughter—here is to celebrating every iconic moment that makes you, YOU. Happy Birthday, Srushtiii!"
+            },
+            synopsis:
+                "An unforgettable Netflix Original celebrating Srushtiii—the brightest smile, loudest laugh, and main-character energy in every room. Stream her greatest hits, milestone chapters, and core memories.",
+            birthdayLetter:
+                "Happy Birthday, Srushtiii! 🎂\n\nLooking through all our photos and videos made me realize how lucky we are to have a friend like you. Whether we're laughing over literally nothing, hyping each other up, or making questionable last-minute plans, life is infinitely better with you around.\n\nMay this new year bring you massive wins, peaceful mornings, wild adventures, and everything your heart has been wishing for. Keep shining!",
+
+            // "Who's Watching?" Milestone Profiles (Matches reference video style: 1 Month, 3 Months, 5 Months, 6 Months)
+            profiles: [
+                {
+                    id: "1m",
+                    name: "1 Month",
+                    filterTag: "1m",
+                    avatar: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=700&q=80"
+                },
+                {
+                    id: "3m",
+                    name: "3 Months",
+                    filterTag: "3m",
+                    avatar: "https://images.unsplash.com/photo-1516726817505-f5ed825624d8?auto=format&fit=crop&w=700&q=80"
+                },
+                {
+                    id: "5m",
+                    name: "5 Months",
+                    filterTag: "5m",
+                    avatar: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=700&q=80"
+                },
+                {
+                    id: "6m",
+                    name: "6 Months",
+                    filterTag: "6m",
+                    avatar: "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=700&q=80"
+                }
+            ],
+
+            // Featured "Now on Netflix" Cards layered right over the background video
+            nowOnNetflix: [
+                {
+                    id: "now-v1",
+                    title: "Birthday Reel • Part 1",
+                    milestone: "1m",
+                    type: "video",
+                    src: "videos/video-1.mp4",
+                    thumbnail: "",
+                    date: "0:05 • Video",
+                    location: "Memories Reel",
+                    badge: "NOW STREAMING",
+                    liked: true,
+                    caption: "A favorite candid video moment captured together—press play to relive it!"
+                },
+                {
+                    id: "now-v2",
+                    title: "Birthday Reel • Part 2",
+                    milestone: "3m",
+                    type: "video",
+                    src: "videos/video-2.mp4",
+                    thumbnail: "",
+                    date: "0:06 • Video",
+                    location: "Memories Reel",
+                    badge: "PLAY CLIP",
+                    liked: true,
+                    caption: "Unfiltered laughs and main-character energy caught on camera."
+                },
+                {
+                    id: "now-v3",
+                    title: "Birthday Reel • Part 3",
+                    milestone: "3m",
+                    type: "video",
+                    src: "videos/video-3.mp4",
+                    thumbnail: "",
+                    date: "0:03 • Video",
+                    location: "Memories Reel",
+                    badge: "HIGHLIGHT",
+                    liked: true,
+                    caption: "Short, sweet, and guaranteed to make you smile every time."
+                },
+                {
+                    id: "now-v4",
+                    title: "Birthday Reel • Part 4",
+                    milestone: "5m",
+                    type: "video",
+                    src: "videos/video-4.mp4",
+                    thumbnail: "",
+                    date: "0:05 • Video",
+                    location: "Memories Reel",
+                    badge: "TOP PICK",
+                    liked: true,
+                    caption: "Behind-the-scenes chaos and the kind of memories you never want to forget."
+                },
+                {
+                    id: "now-v5",
+                    title: "Birthday Reel • Part 5",
+                    milestone: "5m",
+                    type: "video",
+                    src: "videos/video-5.mp4",
+                    thumbnail: "",
+                    date: "0:04 • Video",
+                    location: "Memories Reel",
+                    badge: "FAN FAVORITE",
+                    liked: true,
+                    caption: "Pure happiness in motion—one of our best throwback clips."
+                },
+                {
+                    id: "now-v6",
+                    title: "Birthday Reel • Part 6",
+                    milestone: "6m",
+                    type: "video",
+                    src: "videos/video-6.mp4",
+                    thumbnail: "",
+                    date: "0:07 • Video",
+                    location: "Memories Reel",
+                    badge: "HD VIDEO",
+                    liked: true,
+                    caption: "Turn up the vibe and replay one of our favorite moments together."
+                },
+                {
+                    id: "now-v7",
+                    title: "Birthday Reel • Finale",
+                    milestone: "6m",
+                    type: "video",
+                    src: "videos/video-7.mp4",
+                    thumbnail: "",
+                    date: "0:11 • Video",
+                    location: "Main Stage",
+                    badge: "#1 TODAY",
+                    liked: true,
+                    caption: "The ultimate highlight clip celebrating you and every iconic moment!"
+                }
+            ],
+
+            // Content Rows (Add as many photos & videos as you like!)
+            rows: [
+                {
+                    id: "trending",
+                    title: "Trending Now: Iconic Moments",
+                    hidePhotoIcon: true,
+                    items: [
+                        {
+                            id: "grp-1",
+                            title: "Squad Night Selfie",
+                            milestone: "1m",
+                            type: "photo",
+                            src: "photos/group-1.jpg",
+                            thumbnail: "photos/group-1.jpg",
+                            objectPosition: "50% 42%",
+                            date: "Moment 01",
+                            location: "Night Fair",
+                            badge: "TOP PICK",
+                            liked: true,
+                            caption: "All six smiles together under the night lights—pure iconic squad energy."
+                        },
+                        {
+                            id: "grp-2",
+                            title: "Lights & Besties",
+                            milestone: "3m",
+                            type: "photo",
+                            src: "photos/group-2.jpg",
+                            thumbnail: "photos/group-2.jpg",
+                            objectPosition: "50% 45%",
+                            date: "Moment 02",
+                            location: "Festive Grounds",
+                            badge: "ICONIC",
+                            liked: true,
+                            caption: "Wrapped in fairy lights and endless conversations that never get old."
+                        },
+                        {
+                            id: "grp-14",
+                            title: "Beachside Cake Surprise",
+                            milestone: "6m",
+                            type: "photo",
+                            src: "photos/group-14.jpg",
+                            thumbnail: "photos/group-14.jpg",
+                            objectPosition: "50% 48%",
+                            date: "Moment 03",
+                            location: "Beachside",
+                            badge: "CAKE TIME",
+                            liked: true,
+                            caption: "Chocolate cake in hand under the trees—celebrating moments that matter!"
+                        },
+                        {
+                            id: "grp-6",
+                            title: "Caught Mid-Laugh",
+                            milestone: "5m",
+                            type: "photo",
+                            src: "photos/group-6.jpg",
+                            thumbnail: "photos/group-6.jpg",
+                            objectPosition: "50% 45%",
+                            date: "Moment 04",
+                            location: "Under The Palms",
+                            badge: "CANDID",
+                            liked: true,
+                            caption: "Candid moments where nobody looked at the camera are always the best ones."
+                        },
+                        {
+                            id: "grp-3",
+                            title: "Garba Dance Chaos",
+                            milestone: "5m",
+                            type: "photo",
+                            src: "photos/group-3.jpg",
+                            thumbnail: "photos/group-3.jpg",
+                            objectPosition: "50% 58%",
+                            date: "Moment 05",
+                            location: "Garba Night",
+                            badge: "CLASSIC",
+                            liked: true,
+                            caption: "Mid-laugh dupatta pull and peak festive energy—nothing tops this trio!"
+                        },
+                        {
+                            id: "grp-16",
+                            title: "Green Canopy Squad",
+                            milestone: "5m",
+                            type: "photo",
+                            src: "photos/group-16.jpg",
+                            thumbnail: "photos/group-16.jpg",
+                            objectPosition: "50% 34%",
+                            date: "Moment 06",
+                            location: "Garden Park",
+                            badge: "OUTDOORS",
+                            liked: true,
+                            caption: "Standing tall under the trees—five happy faces and pure weekend vibes."
+                        },
+                        {
+                            id: "grp-4",
+                            title: "Girl Gang Close-Up",
+                            milestone: "3m",
+                            type: "photo",
+                            src: "photos/group-4.jpg",
+                            thumbnail: "photos/group-4.jpg",
+                            objectPosition: "50% 42%",
+                            date: "Moment 07",
+                            location: "Fairground",
+                            badge: "FAN FAVORITE",
+                            liked: true,
+                            caption: "Five bright smiles crowded into one frame—instant serotonin boost."
+                        },
+                        {
+                            id: "grp-5",
+                            title: "Curtain Backdrop Pose",
+                            milestone: "6m",
+                            type: "photo",
+                            src: "photos/group-5.jpg",
+                            thumbnail: "photos/group-5.jpg",
+                            objectPosition: "50% 35%",
+                            date: "Moment 08",
+                            location: "Photo Booth",
+                            badge: "SQUAD",
+                            liked: true,
+                            caption: "Looking like a movie poster cast—all style, all smiles."
+                        },
+                        {
+                            id: "grp-7",
+                            title: "Starlit Squad Frame",
+                            milestone: "6m",
+                            type: "photo",
+                            src: "photos/group-7.jpg",
+                            thumbnail: "photos/group-7.jpg",
+                            objectPosition: "50% 38%",
+                            date: "Moment 09",
+                            location: "Evening Hangout",
+                            badge: "CORE MEMORY",
+                            liked: true,
+                            caption: "Another unforgettable night together—the whole crew in one happy frame."
+                        },
+                        {
+                            id: "grp-8",
+                            title: "Late Night Crew Selfie",
+                            milestone: "1m",
+                            type: "photo",
+                            src: "photos/group-8.jpg",
+                            thumbnail: "photos/group-8.jpg",
+                            objectPosition: "50% 35%",
+                            date: "Moment 10",
+                            location: "Movie Night",
+                            badge: "THROWBACK",
+                            liked: true,
+                            caption: "Cozy night-out vibes with everyone squeezed in for a quick selfie."
+                        },
+                        {
+                            id: "grp-17",
+                            title: "Navratri Floor Selfie",
+                            milestone: "6m",
+                            type: "photo",
+                            src: "photos/group-17.jpg",
+                            thumbnail: "photos/group-17.jpg",
+                            objectPosition: "50% 35%",
+                            date: "Moment 11",
+                            location: "Garba Venue",
+                            badge: "FESTIVE VIBES",
+                            liked: true,
+                            caption: "Post-dance chill on the floor with all the best smiles in one cozy selfie."
+                        },
+                        {
+                            id: "grp-9",
+                            title: "Midnight Glow Together",
+                            milestone: "6m",
+                            type: "photo",
+                            src: "photos/group-9.jpg",
+                            thumbnail: "photos/group-9.jpg",
+                            objectPosition: "50% 38%",
+                            date: "Moment 12",
+                            location: "Celebration Night",
+                            badge: "SPECIAL",
+                            liked: true,
+                            caption: "Good times and big smiles—nights like this stay with us forever."
+                        },
+                        {
+                            id: "grp-10",
+                            title: "Beach Golden Hour",
+                            milestone: "3m",
+                            type: "photo",
+                            src: "photos/group-10.jpg",
+                            thumbnail: "photos/group-10.jpg",
+                            objectPosition: "50% 35%",
+                            date: "Moment 13",
+                            location: "Sunset Beach",
+                            badge: "TOP 10",
+                            liked: true,
+                            caption: "Ocean breeze, sunset skies, and three happy souls by the shore."
+                        },
+                        {
+                            id: "grp-11",
+                            title: "Hilltop Trek Adventure",
+                            milestone: "5m",
+                            type: "photo",
+                            src: "photos/group-11.jpg",
+                            thumbnail: "photos/group-11.jpg",
+                            objectPosition: "50% 38%",
+                            date: "Moment 14",
+                            location: "Mountain Trail",
+                            badge: "ADVENTURE",
+                            liked: true,
+                            caption: "Climbing green trails together for the view—and an iconic hilltop selfie!"
+                        },
+                        {
+                            id: "grp-18",
+                            title: "Festive Carpet Hangout",
+                            milestone: "6m",
+                            type: "photo",
+                            src: "photos/group-18.jpg",
+                            thumbnail: "photos/group-18.jpg",
+                            objectPosition: "50% 50%",
+                            date: "Moment 15",
+                            location: "Garba Hall",
+                            badge: "SQUAD GOALS",
+                            liked: true,
+                            caption: "Tired feet after nonstop Garba, bright outfits, and happiest memories together."
+                        },
+                        {
+                            id: "grp-12",
+                            title: "Navratri Full Squad",
+                            milestone: "6m",
+                            type: "photo",
+                            src: "photos/group-12.jpg",
+                            thumbnail: "photos/group-12.jpg",
+                            objectPosition: "50% 46%",
+                            date: "Moment 16",
+                            location: "Garba Stage",
+                            badge: "FESTIVE",
+                            liked: true,
+                            caption: "Pure joy and uncontrollable laughter—peak festive squad energy."
+                        },
+                        {
+                            id: "grp-13",
+                            title: "Cafe Lounge Chill",
+                            milestone: "3m",
+                            type: "photo",
+                            src: "photos/group-13.jpg",
+                            thumbnail: "photos/group-13.jpg",
+                            objectPosition: "50% 52%",
+                            date: "Moment 17",
+                            location: "Favorite Cafe",
+                            badge: "COZY",
+                            liked: true,
+                            caption: "Besties corner booth—good food, cozy vibes, and endless gossip."
+                        },
+                        {
+                            id: "grp-15",
+                            title: "Lantern Lights Finale",
+                            milestone: "6m",
+                            type: "photo",
+                            src: "photos/group-15.jpg",
+                            thumbnail: "photos/group-15.jpg",
+                            objectPosition: "50% 40%",
+                            date: "Moment 18",
+                            location: "Lantern Night",
+                            badge: "LEGENDARY",
+                            liked: true,
+                            caption: "Colorful lanterns glowing overhead and the happiest crew altogether."
+                        }
+                    ]
+                },
+                {
+                    id: "videos-row",
+                    title: "Picture Perfect: Favorite Snapshots",
+                    hidePhotoIcon: true,
+                    items: [
+                        {
+                            id: "bb-p6",
+                            title: "Sunlit Roses & Smiles",
+                            milestone: "3m",
+                            type: "photo",
+                            src: "photos/photo-6.jpg",
+                            thumbnail: "photos/photo-6.jpg",
+                            objectPosition: "50% 22%",
+                            date: "Chapter 01",
+                            location: "Sunny Garden",
+                            badge: "CLASSIC",
+                            liked: true,
+                            caption: "Warm sunlight, a rose in hand, and the sweetest smile of the day."
+                        },
+                        {
+                            id: "bb-p2",
+                            title: "Garden Sunshine Duo",
+                            milestone: "3m",
+                            type: "photo",
+                            src: "photos/photo-2.jpg",
+                            thumbnail: "photos/photo-2.jpg",
+                            objectPosition: "50% 40%",
+                            date: "Chapter 02",
+                            location: "Green Retreat",
+                            badge: "ICONIC",
+                            liked: true,
+                            caption: "Bright colors, green trees, and pure happiness captured in one frame."
+                        },
+                        {
+                            id: "bb-p3",
+                            title: "Midnight Fair Smiles",
+                            milestone: "5m",
+                            type: "photo",
+                            src: "photos/photo-3.jpg",
+                            thumbnail: "photos/photo-3.jpg",
+                            objectPosition: "50% 25%",
+                            date: "Chapter 03",
+                            location: "Festival Grounds",
+                            badge: "CANDID",
+                            liked: true,
+                            caption: "Lights overhead, laughter nonstop, and the best company to share the night with."
+                        },
+                        {
+                            id: "bb-p1",
+                            title: "Festive Duo: Navratri Glow",
+                            milestone: "1m",
+                            type: "photo",
+                            src: "photos/photo-1.jpg",
+                            thumbnail: "photos/photo-1.jpg",
+                            objectPosition: "50% 24%",
+                            date: "Chapter 04",
+                            location: "Festive Studio",
+                            badge: "FEATURED",
+                            liked: true,
+                            caption: "Matching bright smiles and timeless festive vibes—one for the core memory reel."
+                        },
+                        {
+                            id: "bb-p5",
+                            title: "Golden Hour Portrait",
+                            milestone: "6m",
+                            type: "photo",
+                            src: "photos/photo-5.jpg",
+                            thumbnail: "photos/photo-5.jpg",
+                            objectPosition: "50% 42%",
+                            date: "Chapter 05",
+                            location: "Garden Walk",
+                            badge: "MEMORY",
+                            liked: true,
+                            caption: "Surrounded by nature and good vibes—an instant favorite snapshot."
+                        },
+                        {
+                            id: "bb-p4",
+                            title: "Starlit Celebration",
+                            milestone: "6m",
+                            type: "photo",
+                            src: "photos/photo-4.jpg",
+                            thumbnail: "photos/photo-4.jpg",
+                            objectPosition: "50% 16%",
+                            date: "Chapter 06",
+                            location: "Celebration Night",
+                            badge: "FAN FAVORITE",
+                            liked: true,
+                            caption: "Dressed up and glowing—every picture from this night belongs in the hall of fame."
+                        }
+                    ]
+                },
+                {
+                    id: "memories-row",
+                    title: "Season 1: Core Memories & Adventures",
+                    hidePhotoIcon: true,
+                    items: [
+                        {
+                            id: "bday-p1",
+                            title: "Last Year's Birthday Night",
+                            milestone: "1m",
+                            type: "photo",
+                            src: "photos/birthday-1.jpg",
+                            thumbnail: "photos/birthday-1.jpg",
+                            objectPosition: "50% 30%",
+                            date: "Last Year's Birthday",
+                            location: "Birthday Dinner",
+                            badge: "BIRTHDAY '25",
+                            liked: true,
+                            caption: "Starting off last year's birthday night with the brightest smiles and best company."
+                        },
+                        {
+                            id: "bday-p2",
+                            title: "Birthday Smiles Under Lights",
+                            milestone: "3m",
+                            type: "photo",
+                            src: "photos/birthday-2.jpg",
+                            thumbnail: "photos/birthday-2.jpg",
+                            objectPosition: "50% 32%",
+                            date: "Last Year's Birthday",
+                            location: "Garden Lawn",
+                            badge: "THROWBACK",
+                            liked: true,
+                            caption: "Warm lights, birthday celebration vibes, and a moment worth replaying every year."
+                        },
+                        {
+                            id: "bday-p3",
+                            title: "Starlit Birthday Portrait",
+                            milestone: "5m",
+                            type: "photo",
+                            src: "photos/birthday-3.jpg",
+                            thumbnail: "photos/birthday-3.jpg",
+                            objectPosition: "50% 30%",
+                            date: "Last Year's Birthday",
+                            location: "Celebration Night",
+                            badge: "CORE MEMORY",
+                            liked: true,
+                            caption: "One of the happiest nights from last year's birthday celebration."
+                        },
+                        {
+                            id: "bday-p4",
+                            title: "Besties Birthday Glow",
+                            milestone: "6m",
+                            type: "photo",
+                            src: "photos/birthday-4.jpg",
+                            thumbnail: "photos/birthday-4.jpg",
+                            objectPosition: "50% 33%",
+                            date: "Last Year's Birthday",
+                            location: "Birthday Party",
+                            badge: "ICONIC",
+                            liked: true,
+                            caption: "Laughing nonstop and celebrating your special day together last year."
+                        },
+                        {
+                            id: "bday-p5",
+                            title: "The Birthday Squad Selfie",
+                            milestone: "6m",
+                            type: "photo",
+                            src: "photos/birthday-5.jpg",
+                            thumbnail: "photos/birthday-5.jpg",
+                            objectPosition: "50% 42%",
+                            date: "Last Year's Birthday",
+                            location: "With The Squad",
+                            badge: "FINALE",
+                            liked: true,
+                            caption: "The whole crew together under the lights celebrating your birthday last year!"
+                        }
+                    ]
+                }
+            ]
+        };
+
+        // State Management
+        let currentFilter = "all";
+        let searchQuery = "";
+        let activeProfile = CONFIG.profiles[0];
+        let isManagingProfiles = false;
+        let currentPlayingItem = null;
+        let introTimer = null;
+        let ambientCanvasRaf = null;
+        let bgMusicShouldPlay = false;
+        let bgMusicUnlocked = false;
+        let bgMusicResumeScheduled = false;
+        let lastBgResumeAttempt = 0;
+        let introOverlapTriggered = false;
+        let introOverlapRaf = null;
+
+        // =========================================================================
+        // CONTINUOUS BACKGROUND MUSIC (PLAYS RIGHT AFTER INTRO, NEVER STOPS FOR VIDEOS)
+        // =========================================================================
+        function showAudioUnlockPrompt() {
+            const pill = document.getElementById("bg-music-unlock-pill");
+            if (!pill) return;
+            pill.classList.remove("hidden");
+            pill.classList.add("flex");
+        }
+
+        function hideAudioUnlockPrompt() {
+            const pill = document.getElementById("bg-music-unlock-pill");
+            if (!pill) return;
+            pill.classList.add("hidden");
+            pill.classList.remove("flex");
+        }
+
+        function unlockBackgroundMusic() {
+            const bgAudio = document.getElementById("bg-music");
+            if (!bgAudio || bgMusicUnlocked || bgMusicShouldPlay) return;
+
+            bgMusicUnlocked = true;
+            bgAudio.muted = true;
+            bgAudio.volume = 0;
+
+            const playPromise = bgAudio.play();
+            if (playPromise && typeof playPromise.then === "function") {
+                playPromise
+                    .then(() => {
+                        if (bgMusicShouldPlay) {
+                            bgAudio.muted = false;
+                            bgAudio.volume = 1.0;
+                            hideAudioUnlockPrompt();
+                        } else {
+                            bgAudio.pause();
+                            if (bgAudio.readyState > 0 && bgAudio.currentTime > 0) {
+                                try {
+                                    bgAudio.currentTime = 0;
+                                } catch (_) { }
+                            }
+                            bgAudio.muted = false;
+                            bgAudio.volume = 1.0;
+                        }
+                    })
+                    .catch(() => {
+                        bgMusicUnlocked = false;
+                        bgAudio.muted = false;
+                        bgAudio.volume = 1.0;
+                    });
+            }
+        }
+
+        function startBackgroundMusic(restart = false) {
+            const bgAudio = document.getElementById("bg-music");
+            if (!bgAudio) return;
+
+            bgMusicShouldPlay = true;
+            bgAudio.loop = true;
+            bgAudio.muted = false;
+            bgAudio.volume = 1.0;
+
+            if (restart && bgAudio.readyState > 0 && bgAudio.currentTime > 0) {
+                try {
+                    bgAudio.currentTime = 0;
+                } catch (_) { }
+            }
+
+            const playPromise = bgAudio.play();
+            if (playPromise && typeof playPromise.then === "function") {
+                playPromise
+                    .then(() => {
+                        bgMusicUnlocked = true;
+                        hideAudioUnlockPrompt();
+                    })
+                    .catch(() => {
+                        if (!bgAudio.error) {
+                            showAudioUnlockPrompt();
+                        }
+                    });
+            }
+        }
+
+        function stopBackgroundMusicForIntro() {
+            bgMusicShouldPlay = false;
+            bgMusicUnlocked = false;
+            introOverlapTriggered = false;
+            if (introOverlapRaf) {
+                cancelAnimationFrame(introOverlapRaf);
+                introOverlapRaf = null;
+            }
+            hideAudioUnlockPrompt();
+
+            const bgAudio = document.getElementById("bg-music");
+            if (!bgAudio) return;
+            bgAudio.pause();
+            if (bgAudio.readyState > 0 && bgAudio.currentTime > 0) {
+                try {
+                    bgAudio.currentTime = 0;
+                } catch (_) { }
+            }
+        }
+
+        function ensureBackgroundMusicPlaying() {
+            const bgAudio = document.getElementById("bg-music");
+            if (!bgAudio || !bgMusicShouldPlay) return;
+
+            bgAudio.loop = true;
+            bgAudio.muted = false;
+            bgAudio.volume = 1.0;
+
+            if (bgAudio.paused) {
+                const playPromise = bgAudio.play();
+                if (playPromise && typeof playPromise.then === "function") {
+                    playPromise
+                        .then(() => {
+                            bgMusicUnlocked = true;
+                            hideAudioUnlockPrompt();
+                        })
+                        .catch(() => {
+                            if (!bgAudio.error) {
+                                showAudioUnlockPrompt();
+                            }
+                        });
+                }
+            } else {
+                hideAudioUnlockPrompt();
+            }
+        }
+
+        function initBackgroundMusic() {
+            const bgAudio = document.getElementById("bg-music");
+            if (!bgAudio) return;
+
+            if (CONFIG.backgroundAudioSrc && bgAudio.getAttribute("src") !== CONFIG.backgroundAudioSrc) {
+                bgAudio.src = CONFIG.backgroundAudioSrc;
+            }
+            bgAudio.loop = true;
+            bgAudio.volume = 1.0;
+
+            // Keep music playing seamlessly even if browser/OS pauses audio focus when another video starts
+            bgAudio.addEventListener("pause", () => {
+                if (!bgMusicShouldPlay || bgAudio.ended || document.hidden || bgMusicResumeScheduled) return;
+                const now = Date.now();
+                if (now - lastBgResumeAttempt < 350) return;
+                lastBgResumeAttempt = now;
+                bgMusicResumeScheduled = true;
+                setTimeout(() => {
+                    bgMusicResumeScheduled = false;
+                    if (bgMusicShouldPlay && bgAudio.paused && !document.hidden) {
+                        ensureBackgroundMusicPlaying();
+                    }
+                }, 60);
+            });
+
+            bgAudio.addEventListener("ended", () => {
+                if (!bgMusicShouldPlay) return;
+                try {
+                    bgAudio.currentTime = 0;
+                } catch (_) { }
+                ensureBackgroundMusicPlaying();
+            });
+
+            document.addEventListener("visibilitychange", () => {
+                if (!document.hidden && bgMusicShouldPlay) {
+                    ensureBackgroundMusicPlaying();
+                }
+            });
+
+            // Fallback gesture unlock if intro finished without a prior user gesture
+            ["pointerdown", "touchstart", "keydown", "click"].forEach((evt) => {
+                window.addEventListener(
+                    evt,
+                    () => {
+                        if (bgMusicShouldPlay && bgAudio.paused) {
+                            ensureBackgroundMusicPlaying();
+                        }
+                    },
+                    { capture: true, passive: true }
+                );
+            });
+
+            // Guarantee background music keeps playing whenever any page/modal video plays
+            ["hero-bg-video", "showcase-full-video", "modal-video"].forEach((videoId) => {
+                const vidEl = document.getElementById(videoId);
+                if (!vidEl) return;
+                ["play", "playing"].forEach((evt) => {
+                    vidEl.addEventListener(evt, () => {
+                        if (bgMusicShouldPlay) {
+                            ensureBackgroundMusicPlaying();
+                        }
+                    });
+                });
+            });
+        }
+
+        // =========================================================================
+        // ORIGINAL NETFLIX INTRO VIDEO PLAYBACK (YOUR ATTACHED MP4 ONLY)
+        // =========================================================================
+        function updateIntroSoundUI(isMuted) {
+            const icon = document.getElementById("intro-sound-icon");
+            const label = document.getElementById("intro-sound-label");
+            if (icon) icon.textContent = isMuted ? "🔇" : "🔊";
+            if (label) label.textContent = isMuted ? "Tap for Sound" : "Sound On";
+        }
+
+        function enableIntroAudio() {
+            unlockBackgroundMusic();
+            const vid = document.getElementById("original-intro-video");
+            if (!vid) return;
+            vid.muted = !vid.muted;
+            vid.volume = 1.0;
+            vid.play().catch(() => { });
+            updateIntroSoundUI(vid.muted);
+        }
+
+        function checkIntroMusicOverlap(vid) {
+            if (!vid || introOverlapTriggered || vid.paused || vid.ended) return false;
+            const duration = vid.duration;
+            if (!Number.isFinite(duration) || duration <= 0) return false;
+
+            const remaining = duration - vid.currentTime;
+            if (remaining <= 1.0) {
+                introOverlapTriggered = true;
+                if (introOverlapRaf) {
+                    cancelAnimationFrame(introOverlapRaf);
+                    introOverlapRaf = null;
+                }
+                if (!bgMusicShouldPlay) {
+                    startBackgroundMusic(true);
+                } else {
+                    ensureBackgroundMusicPlaying();
+                }
+                return true;
+            }
+            return false;
+        }
+
+        function startIntroOverlapMonitor(vid) {
+            if (introOverlapRaf) {
+                cancelAnimationFrame(introOverlapRaf);
+                introOverlapRaf = null;
+            }
+            if (!vid || introOverlapTriggered) return;
+
+            const tick = () => {
+                if (introOverlapTriggered || vid.ended) {
+                    introOverlapRaf = null;
+                    return;
+                }
+                if (!vid.paused && checkIntroMusicOverlap(vid)) {
+                    return;
+                }
+                introOverlapRaf = requestAnimationFrame(tick);
+            };
+            introOverlapRaf = requestAnimationFrame(tick);
+        }
+
+        function manualStartIntroVideo() {
+            unlockBackgroundMusic();
+            const vid = document.getElementById("original-intro-video");
+            const overlay = document.getElementById("intro-play-overlay");
+            if (!vid) return;
+
+            vid.muted = false;
+            vid.volume = 1.0;
+            vid
+                .play()
+                .then(() => {
+                    if (overlay) {
+                        overlay.classList.add("hidden");
+                        overlay.classList.remove("flex");
+                    }
+                    updateIntroSoundUI(false);
+                    startIntroOverlapMonitor(vid);
+                })
+                .catch(() => {
+                    const msg = document.getElementById("intro-status-msg");
+                    if (msg) {
+                        msg.innerHTML =
+                            'Unable to start the Netflix intro video automatically. Please refresh or make sure <code>vd6s.net_Netflix_New_Logo_Animation_2019_1080p.mp4</code> is in the same folder.';
+                    }
+                });
+        }
+
+        // Unlock unmuted audio immediately on first tap if browser blocks initial autoplay audio
+        ["pointerdown", "touchstart", "keydown"].forEach((evt) => {
+            window.addEventListener(
+                evt,
+                (e) => {
+                    const introVisible = !document.getElementById("intro-screen")?.classList.contains("hidden");
+                    if (!introVisible) return;
+                    if (!e.target?.closest?.("[data-skip-intro]")) {
+                        unlockBackgroundMusic();
+                    }
+                    const vid = document.getElementById("original-intro-video");
+                    if (vid && vid.muted && !vid.paused) {
+                        vid.muted = false;
+                        vid.volume = 1.0;
+                        updateIntroSoundUI(false);
+                    }
+                },
+                { passive: true }
+            );
+        });
+
+        function startIntroSequence(userInitiated = false) {
+            stopBackgroundMusicForIntro();
+
+            const intro = document.getElementById("intro-screen");
+            const profileScreen = document.getElementById("profile-screen");
+            const mainApp = document.getElementById("main-app");
+            const vid = document.getElementById("original-intro-video");
+            const overlay = document.getElementById("intro-play-overlay");
+            const startBtn = document.getElementById("intro-start-btn");
+            const statusMsg = document.getElementById("intro-status-msg");
+
+            intro.classList.remove("hidden");
+            intro.classList.add("flex");
+            profileScreen.classList.add("hidden");
+            mainApp.classList.add("hidden");
+
+            if (overlay) {
+                overlay.classList.add("hidden");
+                overlay.classList.remove("flex");
+            }
+
+            clearTimeout(introTimer);
+
+            if (!vid) {
+                finishIntro();
+                return;
+            }
+
+            vid.src = CONFIG.introVideoSrc;
+            vid.currentTime = 0;
+            vid.muted = false;
+            vid.volume = 1.0;
+
+            vid.onended = () => {
+                finishIntro();
+            };
+
+            vid.ontimeupdate = () => {
+                checkIntroMusicOverlap(vid);
+            };
+
+            vid.onplay = () => {
+                startIntroOverlapMonitor(vid);
+            };
+
+            vid.onerror = () => {
+                if (startBtn) startBtn.classList.add("hidden");
+                if (statusMsg) {
+                    statusMsg.innerHTML =
+                        'Could not load <code class="text-white">vd6s.net_Netflix_New_Logo_Animation_2019_1080p.mp4</code>. Make sure it stays in the same folder as <code>netflix.html</code>.';
+                }
+                if (overlay) {
+                    overlay.classList.remove("hidden");
+                    overlay.classList.add("flex");
+                }
+            };
+
+            vid
+                .play()
+                .then(() => {
+                    updateIntroSoundUI(false);
+                    startIntroOverlapMonitor(vid);
+                })
+                .catch(() => {
+                    if (!vid.error) {
+                        if (startBtn) startBtn.classList.remove("hidden");
+                        if (statusMsg) {
+                            statusMsg.innerHTML =
+                                'Tap <strong>▶ Play With Sound</strong> to start the Netflix intro with full audio.';
+                        }
+                        if (overlay) {
+                            overlay.classList.remove("hidden");
+                            overlay.classList.add("flex");
+                        }
+                    }
+                });
+        }
+
+        function finishIntro() {
+            clearTimeout(introTimer);
+            if (introOverlapRaf) {
+                cancelAnimationFrame(introOverlapRaf);
+                introOverlapRaf = null;
+            }
+            const intro = document.getElementById("intro-screen");
+            const profileScreen = document.getElementById("profile-screen");
+            const vid = document.getElementById("original-intro-video");
+
+            if (vid) {
+                vid.onended = null;
+                vid.ontimeupdate = null;
+                vid.onplay = null;
+                vid.pause();
+            }
+
+            intro.classList.add("hidden");
+            intro.classList.remove("flex");
+
+            // Keep music running seamlessly if already triggered in the last 1s overlap,
+            // or start it immediately if the intro was skipped early.
+            if (!bgMusicShouldPlay) {
+                startBackgroundMusic(true);
+            } else {
+                ensureBackgroundMusicPlaying();
+            }
+
+            isManagingProfiles = false;
+            renderProfiles();
+            profileScreen.classList.remove("hidden");
+            profileScreen.classList.add("flex");
+        }
+
+        function replayIntro() {
+            startIntroSequence();
+        }
+
+        function toggleManageProfiles() {
+            isManagingProfiles = !isManagingProfiles;
+            const btn = document.getElementById("manage-profiles-btn");
+            const banner = document.getElementById("profile-manage-banner");
+            const heading = document.getElementById("whos-watching-heading");
+
+            if (isManagingProfiles) {
+                btn.textContent = "Done";
+                btn.classList.add("bg-white", "text-black", "border-white");
+                banner.classList.remove("hidden");
+                heading.textContent = "Manage Milestones:";
+            } else {
+                btn.textContent = "Manage Profiles";
+                btn.classList.remove("bg-white", "text-black", "border-white");
+                banner.classList.add("hidden");
+                heading.textContent = "Who's watching?";
+            }
+            renderProfiles();
+        }
+
+        function renderProfiles() {
+            const grid = document.getElementById("profiles-grid");
+            grid.innerHTML = CONFIG.profiles
+                .map(
+                    (p) => `
+          <button onclick="selectProfile('${p.id}')" class="profile-box group flex flex-col items-center gap-3 focus:outline-none">
+            <div class="profile-avatar relative w-full aspect-[16/10] rounded-2xl overflow-hidden border-2 ${isManagingProfiles ? "border-[#E50914]/80" : "border-white/15"
+                        } transition-all duration-300 shadow-2xl bg-neutral-900">
+              <img src="${p.avatar}" alt="${p.name}" class="w-full h-full object-cover ${isManagingProfiles ? "brightness-75" : ""}" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+              ${isManagingProfiles
+                            ? `<div class="absolute inset-0 flex items-center justify-center bg-black/40 backdrop-blur-xs">
+                       <span class="text-xs font-bold uppercase tracking-wider bg-black/80 text-white px-3 py-1.5 rounded-full border border-white/25">✏️ Rename</span>
+                     </div>`
+                            : ""
+                        }
+            </div>
+            <span class="profile-name text-neutral-300 text-sm sm:text-base md:text-lg font-semibold tracking-tight transition-colors">
+              ${p.name}
+            </span>
+          </button>
+        `
+                )
+                .join("");
+        }
+
+        function selectProfile(profileId) {
+            const found = CONFIG.profiles.find((p) => p.id === profileId);
+            if (!found) return;
+
+            if (isManagingProfiles) {
+                const updated = window.prompt("Rename milestone profile:", found.name);
+                if (updated && updated.trim()) {
+                    found.name = updated.trim();
+                    renderProfiles();
+                }
+                return;
+            }
+
+            activeProfile = found;
+            document.getElementById("nav-avatar").src = activeProfile.avatar;
+            document.getElementById("active-milestone-label").textContent = activeProfile.name;
+            document.getElementById("profile-screen").classList.add("hidden");
+            document.getElementById("profile-screen").classList.remove("flex");
+
+            const mainApp = document.getElementById("main-app");
+            mainApp.classList.remove("hidden");
+
+            hydrateHero();
+            renderNowOnNetflix();
+            renderRows();
+        }
+
+        function switchProfile() {
+            document.getElementById("main-app").classList.add("hidden");
+            isManagingProfiles = false;
+            renderProfiles();
+            const profileScreen = document.getElementById("profile-screen");
+            profileScreen.classList.remove("hidden");
+            profileScreen.classList.add("flex");
+        }
+
+        // =========================================================================
+        // HERO & CONTENT ROWS RENDERING
+        // =========================================================================
+        function startAmbientCanvasFallback() {
+            const canvas = document.getElementById("hero-ambient-canvas");
+            if (!canvas) return;
+            const ctx = canvas.getContext("2d");
+
+            function resize() {
+                canvas.width = canvas.offsetWidth || window.innerWidth;
+                canvas.height = canvas.offsetHeight || window.innerHeight;
+            }
+            resize();
+            window.addEventListener("resize", resize);
+
+            if (ambientCanvasRaf) cancelAnimationFrame(ambientCanvasRaf);
+
+            const draw = (t) => {
+                const w = canvas.width;
+                const h = canvas.height;
+                ctx.clearRect(0, 0, w, h);
+
+                const time = t * 0.0006;
+                const g1 = ctx.createRadialGradient(
+                    w * (0.65 + Math.sin(time) * 0.12),
+                    h * (0.35 + Math.cos(time * 0.8) * 0.1),
+                    40,
+                    w * 0.65,
+                    h * 0.35,
+                    Math.max(w, h) * 0.65
+                );
+                g1.addColorStop(0, "rgba(229, 9, 20, 0.24)");
+                g1.addColorStop(0.5, "rgba(120, 12, 24, 0.10)");
+                g1.addColorStop(1, "rgba(20, 20, 20, 0)");
+
+                ctx.fillStyle = g1;
+                ctx.fillRect(0, 0, w, h);
+                ambientCanvasRaf = requestAnimationFrame(draw);
+            };
+            ambientCanvasRaf = requestAnimationFrame(draw);
+        }
+
+        function hydrateHero() {
+            document.getElementById("hero-title").textContent = CONFIG.heroTitle;
+            document.getElementById("hero-year").textContent = CONFIG.heroYear;
+            document.getElementById("hero-seasons").textContent = CONFIG.heroSeasons;
+            document.getElementById("hero-description").textContent = CONFIG.synopsis;
+            document.getElementById("footer-name").textContent = CONFIG.herName;
+
+            const bgImg = document.getElementById("hero-bg-img");
+            const bgVid = document.getElementById("hero-bg-video");
+            const bgSoundBtn = document.getElementById("bg-video-sound-btn");
+            const canvas = document.getElementById("hero-ambient-canvas");
+
+            if (canvas) {
+                canvas.classList.remove("hidden");
+                startAmbientCanvasFallback();
+            }
+
+            if (bgSoundBtn) {
+                bgSoundBtn.classList.toggle("hidden", !CONFIG.heroVideoBackground);
+                bgSoundBtn.classList.toggle("flex", Boolean(CONFIG.heroVideoBackground));
+            }
+
+            if (bgVid && bgImg) {
+                if (CONFIG.heroVideoBackground) {
+                    if (CONFIG.heroImage) {
+                        bgVid.poster = CONFIG.heroImage;
+                    } else {
+                        bgVid.removeAttribute("poster");
+                    }
+                    if (bgVid.getAttribute("src") !== CONFIG.heroVideoBackground) {
+                        bgVid.src = CONFIG.heroVideoBackground;
+                    }
+                    bgVid.muted = true;
+                    bgVid.loop = true;
+                    bgVid.classList.remove("hidden");
+                    bgImg.classList.add("hidden");
+                    bgVid.play().catch(() => {
+                        if (CONFIG.heroImage) {
+                            bgImg.src = CONFIG.heroImage;
+                            bgImg.classList.remove("hidden");
+                        }
+                    });
+                } else {
+                    bgVid.pause();
+                    bgVid.removeAttribute("src");
+                    bgVid.classList.add("hidden");
+                    if (CONFIG.heroImage) {
+                        bgImg.src = CONFIG.heroImage;
+                        bgImg.classList.remove("hidden");
+                    } else {
+                        bgImg.classList.add("hidden");
+                    }
+                }
+            }
+
+            // Hydrate Stage 2 Full-Viewport Showcase Video
+            const showcaseVid = document.getElementById("showcase-full-video");
+            if (showcaseVid && CONFIG.fullSectionVideo) {
+                if (showcaseVid.getAttribute("src") !== CONFIG.fullSectionVideo) {
+                    showcaseVid.src = CONFIG.fullSectionVideo;
+                }
+                showcaseVid.muted = true;
+                showcaseVid.loop = true;
+                showcaseVid.play().catch(() => { });
+            }
+        }
+
+        function toggleShowcaseVideoAudio() {
+            const vid = document.getElementById("showcase-full-video");
+            const icon = document.getElementById("showcase-sound-icon");
+            const label = document.getElementById("showcase-sound-label");
+            if (!vid) return;
+
+            vid.muted = !vid.muted;
+            if (!vid.muted) {
+                vid.play().catch(() => { });
+                icon.textContent = "🔊";
+                label.textContent = "Mute";
+            } else {
+                icon.textContent = "🔇";
+                label.textContent = "Unmute";
+            }
+        }
+
+        function openShowcaseInTheater() {
+            openPlayerModal({
+                ...CONFIG.featuredSpecialVideo,
+                type: "video",
+                src: CONFIG.fullSectionVideo || CONFIG.featuredSpecialVideo.src
+            });
+        }
+
+        function toggleHeroBackgroundAudio() {
+            const bgVid = document.getElementById("hero-bg-video");
+            const icon = document.getElementById("bg-video-sound-icon");
+            const label = document.getElementById("bg-video-sound-text");
+            if (!bgVid || bgVid.classList.contains("hidden")) return;
+
+            bgVid.muted = !bgVid.muted;
+            if (!bgVid.muted) {
+                bgVid.play().catch(() => { });
+                icon.textContent = "🔊";
+                if (label) label.textContent = "BG Sound On";
+            } else {
+                icon.textContent = "🔇";
+                if (label) label.textContent = "BG Muted";
+            }
+        }
+
+        function scrollNowOnNetflix(direction) {
+            const strip = document.getElementById("now-on-netflix-strip");
+            if (strip) {
+                strip.scrollBy({ left: direction * 540, behavior: "smooth" });
+            }
+        }
+
+        function renderMediaCover(item, hoverClass) {
+            const posStyle = item.objectPosition ? `style="object-position: ${item.objectPosition}"` : "";
+            if (item.type === "video" && !item.thumbnail) {
+                return `
+              <video
+                src="${item.src}#t=0.1"
+                muted
+                playsinline
+                preload="metadata"
+                ${posStyle}
+                class="w-full h-full object-cover ${hoverClass} transition-transform duration-700 pointer-events-none"
+              ></video>`;
+            }
+            return `
+              <img
+                src="${item.thumbnail || item.src}"
+                alt="${item.title}"
+                loading="lazy"
+                ${posStyle}
+                class="w-full h-full object-cover ${hoverClass} transition-transform duration-700"
+              />`;
+        }
+
+        function renderNowOnNetflix() {
+            const strip = document.getElementById("now-on-netflix-strip");
+            if (!strip) return;
+
+            strip.innerHTML = CONFIG.nowOnNetflix
+                .map(
+                    (item) => `
+          <article
+            onclick="openMediaById('${item.id}')"
+            class="nf-card cursor-pointer relative shrink-0 w-[230px] sm:w-[265px] md:w-[295px] aspect-[16/10] rounded-2xl overflow-hidden bg-[#141418] border border-white/15 hover:border-white/60 group/now shadow-2xl"
+          >
+            ${renderMediaCover(item, "group-hover/now:scale-105")}
+            <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/25 to-transparent"></div>
+
+            <!-- Top Red N + Media Pill -->
+            <div class="absolute top-3 left-3.5 right-3.5 flex items-center justify-between">
+              <span class="font-display text-xl text-[#E50914] leading-none drop-shadow">N</span>
+              <span class="text-[10px] font-bold uppercase tracking-wider bg-black/60 backdrop-blur-md text-white px-2.5 py-0.5 rounded-full border border-white/15">
+                ${item.type === "video" ? "▶ REEL" : "📷 PHOTO"}
+              </span>
+            </div>
+
+            <!-- Center Frosted Play Pill -->
+            <div class="absolute inset-0 flex items-center justify-center opacity-85 group-hover/now:opacity-100 transition">
+              <div class="w-11 h-11 rounded-full bg-white/15 backdrop-blur-md group-hover/now:bg-white group-hover/now:text-black border border-white/50 flex items-center justify-center text-white transition shadow-xl">
+                <svg class="w-4 h-4 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M5 3l14 9-14 9V3z"/></svg>
+              </div>
+            </div>
+
+            <!-- Bottom Title & Match Pill -->
+            <div class="absolute bottom-3 inset-x-3.5">
+              <div class="flex items-center gap-1.5 text-[10px] font-bold text-[#46d369] uppercase tracking-wide mb-0.5">
+                <span>99% Match</span>
+                <span class="text-neutral-400">•</span>
+                <span class="text-neutral-300">${item.date || ""}</span>
+              </div>
+              <div class="text-sm sm:text-base font-bold text-white truncate drop-shadow">${item.title}</div>
+            </div>
+          </article>
+        `
+                )
+                .join("");
+        }
+
+        function getAllMediaItems() {
+            const items = [...CONFIG.nowOnNetflix];
+            CONFIG.rows.forEach((row) => {
+                row.items.forEach((item) => {
+                    if (!items.some((existing) => existing.id === item.id)) {
+                        items.push(item);
+                    }
+                });
+            });
+            return items;
+        }
+
+        function syncNavbarViewLayout(isFilteredView) {
+            const heroSection = document.getElementById("hero-section");
+            const showcaseSection = document.getElementById("full-video-showcase");
+            const rowsContainer = document.getElementById("rows-container");
+
+            if (heroSection) {
+                heroSection.classList.toggle("hidden", isFilteredView);
+            }
+            if (showcaseSection) {
+                showcaseSection.classList.toggle("hidden", isFilteredView);
+            }
+            if (rowsContainer) {
+                rowsContainer.classList.toggle("pt-24", isFilteredView);
+                rowsContainer.classList.toggle("sm:pt-28", isFilteredView);
+                rowsContainer.classList.toggle("pt-6", !isFilteredView);
+                rowsContainer.classList.toggle("sm:pt-10", !isFilteredView);
+            }
+
+            if (!isFilteredView) {
+                const bgVid = document.getElementById("hero-bg-video");
+                const showcaseVid = document.getElementById("showcase-full-video");
+                if (bgVid && CONFIG.heroVideoBackground) bgVid.play().catch(() => { });
+                if (showcaseVid && CONFIG.fullSectionVideo) showcaseVid.play().catch(() => { });
+            }
+        }
+
+        function renderRows() {
+            const container = document.getElementById("rows-container");
+            const query = searchQuery.trim().toLowerCase();
+            const isFilteredView = currentFilter !== "all" || query !== "";
+
+            syncNavbarViewLayout(isFilteredView);
+
+            let headerHtml = "";
+            let rowsHtml = "";
+
+            if (isFilteredView) {
+                const filterTitles = {
+                    all: "Search Results",
+                    video: "Shows & Reels",
+                    photo: "Photo Galleries",
+                    favorites: "My List"
+                };
+                const viewHeading = query
+                    ? `Results for "${query.replace(/</g, "&lt;").replace(/>/g, "&gt;")}"`
+                    : (filterTitles[currentFilter] || "Filtered Memories");
+
+                headerHtml = `
+          <div class="max-w-[1600px] mx-auto px-4 sm:px-8 md:px-12 flex flex-wrap items-center justify-between gap-3 pb-2 border-b border-white/10">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-[#E50914]">BROWSING</span>
+              <h2 class="text-xl sm:text-2xl font-bold text-white">${viewHeading}</h2>
+            </div>
+            <button onclick="resetFilter()" class="nf-glass-pill hover:bg-white hover:text-black text-xs font-semibold text-white px-4 py-2 rounded-full transition">
+              ← Back to Home
+            </button>
+          </div>
+        `;
+            }
+
+            const includeNowStrip = currentFilter === "video" || currentFilter === "favorites" || query !== "";
+            const rowsToRender = includeNowStrip
+                ? [
+                    { id: "now-videos-row", title: "Now on Netflix: Birthday Reels", items: CONFIG.nowOnNetflix },
+                    ...CONFIG.rows
+                  ]
+                : CONFIG.rows;
+
+            rowsToRender.forEach((row, rowIndex) => {
+                const filteredItems = row.items.filter((item) => {
+                    const matchesCategory =
+                        currentFilter === "all" ||
+                        (currentFilter === "video" && item.type === "video") ||
+                        (currentFilter === "photo" && item.type === "photo") ||
+                        (currentFilter === "favorites" && item.liked);
+
+                    const matchesSearch =
+                        !query ||
+                        item.title.toLowerCase().includes(query) ||
+                        item.caption.toLowerCase().includes(query) ||
+                        (item.location && item.location.toLowerCase().includes(query));
+
+                    return matchesCategory && matchesSearch;
+                });
+
+                if (filteredItems.length === 0) return;
+
+                const isTopTenRow = rowIndex === 0 && currentFilter === "all" && !query;
+
+                rowsHtml += `
+          <section class="relative group/row">
+            <div class="max-w-[1600px] mx-auto px-4 sm:px-8 md:px-12 mb-3 sm:mb-4 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                ${isTopTenRow ? `<span class="bg-[#E50914] text-white text-[10px] font-black tracking-widest uppercase px-2 py-1 rounded">TOP 10</span>` : ""}
+                <h2 class="text-base sm:text-xl md:text-2xl font-bold text-white tracking-tight flex items-center gap-2">
+                  <span>${row.title}</span>
+                  <span class="text-xs font-semibold text-[#46d369] opacity-0 group-hover/row:opacity-100 transition-opacity">Explore All ›</span>
+                </h2>
+              </div>
+
+              <!-- Desktop Scroll Arrows -->
+              <div class="hidden sm:flex items-center gap-2">
+                <button onclick="scrollRow('${row.id}', -1)" aria-label="Scroll left" class="nf-glass-pill w-8 h-8 rounded-full hover:bg-white hover:text-black text-white flex items-center justify-center transition">‹</button>
+                <button onclick="scrollRow('${row.id}', 1)" aria-label="Scroll right" class="nf-glass-pill w-8 h-8 rounded-full hover:bg-white hover:text-black text-white flex items-center justify-center transition">›</button>
+              </div>
+            </div>
+
+            <!-- Horizontal Card Track -->
+            <div id="row-track-${row.id}" class="flex items-stretch ${isTopTenRow ? "gap-5 sm:gap-7" : "gap-3.5 sm:gap-4"} overflow-x-auto no-scrollbar px-4 sm:px-8 md:px-12 py-2.5 scroll-smooth">
+              ${filteredItems
+                        .map(
+                            (item, idx) => `
+                  <div class="flex items-end shrink-0 ${isTopTenRow ? "pl-2" : ""}">
+                    ${isTopTenRow ? `<span class="top10-number -mr-3 sm:-mr-4 z-0">${idx + 1}</span>` : ""}
+                    <article
+                      onclick="openMediaById('${item.id}')"
+                      class="nf-card cursor-pointer relative z-10 shrink-0 ${isTopTenRow ? "w-[215px] sm:w-[250px] md:w-[280px]" : "w-[245px] sm:w-[285px] md:w-[315px]"
+                                } rounded-2xl overflow-hidden bg-[#141418] border border-white/10 group/card"
+                    >
+                      <!-- Thumbnail -->
+                      <div class="relative aspect-video w-full bg-neutral-900 overflow-hidden">
+                        ${renderMediaCover(item, "group-hover/card:scale-105")}
+
+                        <!-- Dark Overlay -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#141418] via-black/15 to-transparent opacity-90 group-hover/card:opacity-65 transition"></div>
+
+                        <!-- Top-Left Badge -->
+                        ${item.badge
+                                    ? `<span class="absolute top-3 left-3 bg-[#E50914] text-white text-[10px] font-extrabold tracking-wider uppercase px-2.5 py-0.5 rounded-full shadow">${item.badge}</span>`
+                                    : ""
+                                }
+
+                        <!-- Liked Heart Indicator -->
+                        ${item.liked
+                                    ? `<span class="absolute top-3 right-3 text-xs bg-black/60 backdrop-blur-md px-2 py-0.5 rounded-full border border-white/15">❤️</span>`
+                                    : ""
+                                }
+
+                        <!-- Center Play Circle -->
+                        ${row.hidePhotoIcon && item.type === "photo"
+                            ? ""
+                            : `<div class="absolute inset-0 flex items-center justify-center">
+                          <div class="w-11 h-11 rounded-full bg-white/15 backdrop-blur-md group-hover/card:bg-white group-hover/card:text-black border border-white/60 flex items-center justify-center text-white shadow-xl transform group-hover/card:scale-110 transition">
+                            ${item.type === "video"
+                                    ? `<svg class="w-5 h-5 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M5 3l14 9-14 9V3z"/></svg>`
+                                    : `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>`
+                                }
+                          </div>
+                        </div>`
+                        }
+
+                        <!-- Bottom Duration / Type Tag -->
+                        <div class="absolute bottom-2.5 left-3.5 right-3.5 flex items-center justify-between text-[11px] font-medium text-neutral-200">
+                          <span>${item.date || ""}</span>
+                          ${row.hidePhotoIcon && item.type === "photo"
+                            ? ""
+                            : `<span class="uppercase tracking-wider text-[10px] bg-black/65 backdrop-blur-md px-2.5 py-0.5 rounded-full border border-white/15">
+                            ${item.type === "video" ? "▶ VIDEO" : "📷 PHOTO"}
+                          </span>`
+                        }
+                        </div>
+                      </div>
+
+                      <!-- Expanded Card Info Footer -->
+                      <div class="p-4">
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                          <span class="text-[11px] font-bold text-[#46d369]">98% Match</span>
+                          <span class="text-[10px] text-neutral-400 bg-white/[0.06] border border-white/10 px-2 py-0.5 rounded-full">${item.location || "HD"}</span>
+                        </div>
+                        <h3 class="text-sm sm:text-base font-bold text-white truncate group-hover/card:text-[#E50914] transition-colors">
+                          ${item.title}
+                        </h3>
+                        <p class="text-xs text-neutral-400 line-clamp-2 mt-1 leading-relaxed">
+                          ${item.caption}
+                        </p>
+                      </div>
+                    </article>
+                  </div>
+                `
+                        )
+                        .join("")}
+            </div>
+          </section>
+        `;
+            });
+
+            if (!rowsHtml) {
+                rowsHtml = `
+          <div class="max-w-xl mx-auto text-center py-20 px-4">
+            <p class="text-xl font-semibold text-neutral-300 mb-2">No memories matched that filter</p>
+            <p class="text-sm text-neutral-500 mb-6">Try clearing your search or switching back to All memories.</p>
+            <button onclick="resetFilter()" class="bg-[#E50914] text-white font-bold text-sm px-5 py-2.5 rounded">Show All Memories</button>
+          </div>
+        `;
+            }
+
+            container.innerHTML = headerHtml + rowsHtml;
+        }
+
+        function scrollRow(rowId, direction) {
+            const track = document.getElementById(`row-track-${rowId}`);
+            if (track) {
+                track.scrollBy({ left: direction * 680, behavior: "smooth" });
+            }
+        }
+
+        function filterCategory(category) {
+            currentFilter = category;
+            renderRows();
+        }
+
+        function setActiveNav(btnEl, category) {
+            document.querySelectorAll(".nav-pill-btn").forEach((btn) => {
+                btn.classList.remove("text-white", "font-semibold", "nav-active-dot");
+                btn.classList.add("text-neutral-400");
+            });
+            if (btnEl) {
+                btnEl.classList.remove("text-neutral-400");
+                btnEl.classList.add("text-white", "font-semibold", "nav-active-dot");
+            }
+            if (category === "all") {
+                searchQuery = "";
+                const input = document.getElementById("search-input");
+                if (input) input.value = "";
+            }
+            filterCategory(category);
+            if (typeof window.scrollTo === "function") {
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+        }
+
+        function handleSearch(val) {
+            searchQuery = val;
+            renderRows();
+            if (val.trim() && typeof window.scrollTo === "function") {
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+        }
+
+        function resetFilter() {
+            currentFilter = "all";
+            searchQuery = "";
+            const input = document.getElementById("search-input");
+            if (input) input.value = "";
+            const firstPill = document.querySelector(".nav-pill-btn");
+            if (firstPill) setActiveNav(firstPill, "all");
+            else {
+                renderRows();
+                if (typeof window.scrollTo === "function") {
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                }
+            }
+        }
+
+        // =========================================================================
+        // VIDEO & PHOTO LIGHTBOX PLAYER MODAL
+        // =========================================================================
+        function playFeaturedHero() {
+            openPlayerModal(CONFIG.featuredSpecialVideo);
+        }
+
+        function openMediaById(id) {
+            const all = getAllMediaItems();
+            const found = all.find((item) => item.id === id);
+            if (found) {
+                openPlayerModal(found);
+            }
+        }
+
+        function openPlayerModal(item) {
+            currentPlayingItem = item;
+            const modal = document.getElementById("player-modal");
+            const videoEl = document.getElementById("modal-video");
+            const imgEl = document.getElementById("modal-image");
+
+            document.getElementById("modal-badge").textContent = item.badge || "MEMORY";
+            document.getElementById("modal-date").textContent = item.date || "2026";
+            document.getElementById("modal-title").textContent = item.title;
+            document.getElementById("modal-location").textContent = `📍 ${item.location || "Core Memory"}`;
+            document.getElementById("modal-type-tag").textContent = item.type === "video" ? "HD VIDEO" : "HIGH-RES PHOTO";
+            document.getElementById("modal-caption").textContent = item.caption;
+
+            updateLikeButtonUI(item);
+
+            // Reset media elements
+            videoEl.pause();
+            videoEl.removeAttribute("src");
+            videoEl.classList.add("hidden");
+            imgEl.classList.add("hidden");
+
+            if (item.type === "video") {
+                videoEl.src = item.src;
+                videoEl.classList.remove("hidden");
+                videoEl.play().catch(() => {
+                    // User can click native video controls if browser requires click
+                });
+                ensureBackgroundMusicPlaying();
+            } else {
+                imgEl.src = item.src;
+                imgEl.classList.remove("hidden");
+            }
+
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closePlayerModal() {
+            const modal = document.getElementById("player-modal");
+            const videoEl = document.getElementById("modal-video");
+            videoEl.pause();
+            videoEl.removeAttribute("src");
+
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+            document.body.style.overflow = "";
+        }
+
+        function toggleCurrentLike() {
+            if (!currentPlayingItem) return;
+            currentPlayingItem.liked = !currentPlayingItem.liked;
+            updateLikeButtonUI(currentPlayingItem);
+            renderRows();
+        }
+
+        function updateLikeButtonUI(item) {
+            const icon = document.getElementById("modal-like-icon");
+            const text = document.getElementById("modal-like-text");
+            if (item.liked) {
+                icon.textContent = "❤️";
+                text.textContent = "In My List";
+            } else {
+                icon.textContent = "🤍";
+                text.textContent = "My List";
+            }
+        }
+
+        function playNextItem() {
+            const all = getAllMediaItems();
+            if (!all.length) return;
+            if (!currentPlayingItem) {
+                openPlayerModal(all[0]);
+                return;
+            }
+            const idx = all.findIndex((x) => x.id === currentPlayingItem.id);
+            const nextIdx = idx === -1 ? 0 : (idx + 1) % all.length;
+            openPlayerModal(all[nextIdx]);
+        }
+
+        // =========================================================================
+        // BIRTHDAY LETTER MODAL
+        // =========================================================================
+        function openBirthdayLetterModal() {
+            document.getElementById("letter-heading").textContent = `Happy Birthday, ${CONFIG.herName}! 🎂`;
+            document.getElementById("letter-body").textContent = CONFIG.birthdayLetter;
+            document.getElementById("letter-star").textContent = CONFIG.herName;
+
+            const modal = document.getElementById("letter-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeLetterModal() {
+            const modal = document.getElementById("letter-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+            document.body.style.overflow = "";
+        }
+
+        // =========================================================================
+        // NAVBAR SCROLL EFFECT & KEYBOARD SHORTCUTS
+        // =========================================================================
+        window.addEventListener("scroll", () => {
+            const navbar = document.getElementById("navbar");
+            if (!navbar) return;
+            if (window.scrollY > 30) {
+                navbar.classList.add("bg-[#0b0b0c]/95", "border-b", "border-white/10", "py-3");
+                navbar.classList.remove("py-4", "sm:py-5");
+            } else {
+                navbar.classList.remove("bg-[#0b0b0c]/95", "border-b", "border-white/10", "py-3");
+                navbar.classList.add("py-4", "sm:py-5");
+            }
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") {
+                closePlayerModal();
+                closeLetterModal();
+            }
+        });
+
+        // Boot Application
+        window.addEventListener("DOMContentLoaded", () => {
+            initBackgroundMusic();
+            startIntroSequence();
+        });
+    </script>
+</body>
+
+</html>
