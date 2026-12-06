@@ -436,7 +436,7 @@
     <div id="intro-screen"
         class="fixed inset-0 z-[100] bg-black hidden flex-col items-center justify-center overflow-hidden select-none">
         <!-- Your Attached 1080p MP4 Intro Video -->
-        <video id="original-intro-video" class="w-full h-full object-contain bg-black"
+        <video id="original-intro-video" class="w-full h-full object-cover sm:object-contain bg-black"
             src="vd6s.net_Netflix_New_Logo_Animation_2019_1080p.mp4" playsinline preload="auto"></video>
 
         <!-- Center Play Prompt (Last-resort fallback only if even muted autoplay is blocked) -->
@@ -538,6 +538,8 @@
                         <button onclick="setActiveNav(this, 'favorites')"
                             class="nav-pill-btn inline-flex text-neutral-400 hover:text-white transition shrink-0">My
                             List</button>
+                        <button onclick="scrollToLettersSection(this)"
+                            class="nav-pill-btn text-neutral-400 hover:text-white transition shrink-0">Letters</button>
                         <button onclick="openBirthdayLetterModal()"
                             class="nav-pill-btn text-neutral-400 hover:text-white transition shrink-0">Note 💌</button>
                     </nav>
@@ -585,6 +587,8 @@
                     class="w-full text-left px-3 py-2.5 rounded-lg text-neutral-300 hover:text-white hover:bg-white/10 transition">Photos</button>
                 <button onclick="setActiveNav(document.querySelectorAll('.nav-pill-btn')[3], 'favorites'); closeMobileMenu();"
                     class="w-full text-left px-3 py-2.5 rounded-lg text-neutral-300 hover:text-white hover:bg-white/10 transition">My List</button>
+                <button onclick="scrollToLettersSection(document.querySelectorAll('.nav-pill-btn')[4]); closeMobileMenu();"
+                    class="w-full text-left px-3 py-2.5 rounded-lg text-neutral-300 hover:text-white hover:bg-white/10 transition">Letters</button>
                 <button onclick="openBirthdayLetterModal(); closeMobileMenu();"
                     class="w-full text-left px-3 py-2.5 rounded-lg text-neutral-300 hover:text-white hover:bg-white/10 transition">Note 💌</button>
             </div>
@@ -912,6 +916,48 @@
                 "An unforgettable Netflix Original celebrating Srushtiii—the brightest smile, loudest laugh, and main-character energy in every room. Stream her greatest hits, milestone chapters, and core memories.",
             birthdayLetter:
                 "Happy Birthday, Srushtiii! 🎂\n\nLooking through all our photos and videos made me realize how lucky we are to have a friend like you. Whether we're laughing over literally nothing, hyping each other up, or making questionable last-minute plans, life is infinitely better with you around.\n\nMay this new year bring you massive wins, peaceful mornings, wild adventures, and everything your heart has been wishing for. Keep shining!",
+            birthdayLetters: [
+                {
+                    id: "letter-1",
+                    episode: "EPISODE 1 • FROM THE HEART",
+                    badge: "TOP PICK",
+                    title: "Happy Birthday, Srushtiii 🎂",
+                    preview: "Looking through all our photos and videos made me realize how lucky we are to have you...",
+                    body: "Happy Birthday, Srushtiii! 🎂\n\nLooking through all our photos and videos made me realize how lucky we are to have a friend like you. Whether we're laughing over literally nothing, hyping each other up, or making questionable last-minute plans, life is infinitely better with you around.\n\nThank you for being so effortlessly warm, genuine, and unforgettable. Today is all about celebrating YOU!"
+                },
+                {
+                    id: "letter-2",
+                    episode: "EPISODE 2 • CORE MEMORIES",
+                    badge: "FAN FAVORITE",
+                    title: "Every Laugh & Late-Night Talk ✨",
+                    preview: "From spontaneous outings to chaotic selfies, you turn ordinary days into core memories...",
+                    body: "Dear Srushtiii,\n\nSome of the best moments of the entire year are the ones we didn't even plan—the random conversations, the uncontrollable laughter, and the little inside jokes that still make us smile out of nowhere.\n\nYou have this rare gift of making everyone around you feel lighter and happier just by being yourself. Never lose that spark!"
+                },
+                {
+                    id: "letter-3",
+                    episode: "EPISODE 3 • BIRTHDAY STAR",
+                    badge: "100% ICONIC",
+                    title: "Main Character Energy 👑",
+                    preview: "You bring warmth, confidence, and the brightest smile into every single room...",
+                    body: "To our favorite person,\n\nWhether you're dressed up for a celebration or just hanging out in comfort, you always bring main-character energy in the best way possible—kind, funny, strong, and endlessly supportive.\n\nWe're so proud of the person you are and everything you're becoming. Keep glowing!"
+                },
+                {
+                    id: "letter-4",
+                    episode: "EPISODE 4 • NEW SEASON",
+                    badge: "SEASON PREMIERE",
+                    title: "Wishes for Your New Year 🌟",
+                    preview: "May this next chapter bring massive wins, peaceful mornings, and wild adventures...",
+                    body: "Happy New Year of Life, Srushtiii! 🌟\n\nHere is to a year filled with big wins, zero stress, peaceful mornings, exciting trips, and every single thing your heart has been quietly wishing for.\n\nMay every door you knock on open wide, and may you always be surrounded by people who love and appreciate you as much as we do."
+                },
+                {
+                    id: "letter-5",
+                    episode: "EPISODE 5 • ALWAYS GRATEFUL",
+                    badge: "FINALE",
+                    title: "No Matter Where Life Takes Us 💌",
+                    preview: "No matter how busy life gets, you'll always have a permanent spot in our favorite chapter...",
+                    body: "Srushtiii,\n\nNo matter how fast time flies or how busy life gets, know that you're deeply appreciated and always cheered on. Thank you for every memory we've shared so far—and here's to a hundred more seasons together.\n\nHappy Birthday once again! ❤️"
+                }
+            ],
 
             // Netflix "Who's watching?" Milestone Profile Cards (4 permanent photos)
             profiles: [
@@ -1027,7 +1073,7 @@
                 },
                 {
                     id: "now-v7",
-                    title: "Birthday Reel • Finale",
+                    title: "Birthday Reel • Part 7",
                     milestone: "6m",
                     type: "video",
                     src: "videos/video-7.mp4",
@@ -1037,6 +1083,58 @@
                     badge: "#1 TODAY",
                     liked: true,
                     caption: "The ultimate highlight clip celebrating you and every iconic moment!"
+                },
+                {
+                    id: "now-v8",
+                    title: "Birthday Reel • Part 8",
+                    milestone: "12m",
+                    type: "video",
+                    src: "videos/video-8.mp4",
+                    thumbnail: "",
+                    date: "Video",
+                    location: "Memories Reel",
+                    badge: "NEW CLIP",
+                    liked: true,
+                    caption: "Another unforgettable moment caught on camera—press play to relive it!"
+                },
+                {
+                    id: "now-v9",
+                    title: "Birthday Reel • Part 9",
+                    milestone: "12m",
+                    type: "video",
+                    src: "videos/video-9.mp4",
+                    thumbnail: "",
+                    date: "Video",
+                    location: "Memories Reel",
+                    badge: "HIGHLIGHT",
+                    liked: true,
+                    caption: "Pure vibes, candid smiles, and nonstop celebration energy."
+                },
+                {
+                    id: "now-v10",
+                    title: "Birthday Reel • Part 10",
+                    milestone: "12m",
+                    type: "video",
+                    src: "videos/video-10.mp4",
+                    thumbnail: "",
+                    date: "Video",
+                    location: "Memories Reel",
+                    badge: "TOP PICK",
+                    liked: true,
+                    caption: "One of our favorite moments together—always worth another replay."
+                },
+                {
+                    id: "now-v11",
+                    title: "Birthday Reel • Finale",
+                    milestone: "12m",
+                    type: "video",
+                    src: "videos/video-11.mp4",
+                    thumbnail: "",
+                    date: "Video",
+                    location: "Main Stage",
+                    badge: "FINALE",
+                    liked: true,
+                    caption: "A special finale clip celebrating Srushtiii and every iconic memory!"
                 }
             ],
 
@@ -2414,7 +2512,7 @@
                 const isTopTenRow = rowIndex === 0 && currentFilter === "all" && !query;
 
                 rowsHtml += `
-          <section class="relative group/row">
+          <section id="letters-row" class="relative group/row">
             <div class="max-w-[1600px] mx-auto px-4 sm:px-8 md:px-12 mb-3 sm:mb-4 flex items-center justify-between">
               <div class="flex items-center gap-3">
                 ${isTopTenRow ? `<span class="bg-[#E50914] text-white text-[10px] font-black tracking-widest uppercase px-2 py-1 rounded">TOP 10</span>` : ""}
@@ -2510,6 +2608,62 @@
         `;
             });
 
+            if (!isFilteredView && Array.isArray(CONFIG.birthdayLetters) && CONFIG.birthdayLetters.length) {
+                rowsHtml += `
+          <section id="letters-row" class="relative group/row">
+            <div class="max-w-[1600px] mx-auto px-5 sm:px-10 md:px-14 mb-4 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <span class="w-1 h-5 rounded-full bg-[#E50914]"></span>
+                <h2 class="text-lg sm:text-xl md:text-2xl font-bold text-white tracking-tight">
+                  Birthday Letters: Just For You
+                </h2>
+              </div>
+              <div class="hidden sm:flex items-center gap-2 opacity-0 group-hover/row:opacity-100 transition-opacity">
+                <button onclick="scrollRow('letters', -1)" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/25 text-white flex items-center justify-center border border-white/10 transition">‹</button>
+                <button onclick="scrollRow('letters', 1)" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/25 text-white flex items-center justify-center border border-white/10 transition">›</button>
+              </div>
+            </div>
+
+            <div id="row-track-letters" class="flex items-stretch gap-4 sm:gap-5 overflow-x-auto no-scrollbar px-5 sm:px-10 md:px-14 py-3 scroll-smooth">
+              ${CONFIG.birthdayLetters
+                        .map(
+                            (letter) => `
+                  <div class="shrink-0 w-[260px] sm:w-[300px] md:w-[320px]">
+                    <article
+                      onclick="openBirthdayLetterModal('${letter.id}')"
+                      class="nf-card cursor-pointer h-full nf-modern-surface rounded-2xl overflow-hidden group/card p-5 flex flex-col justify-between border border-white/10 hover:border-[#E50914]/60 bg-gradient-to-br from-[#1b1417] via-[#151519] to-[#101014]"
+                    >
+                      <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                          <span class="inline-flex items-center gap-1.5 text-[10px] font-bold tracking-[0.2em] text-[#E50914] uppercase">
+                            <span class="font-display text-sm leading-none">N</span> LETTER
+                          </span>
+                          <span class="text-[10px] font-bold uppercase tracking-wider bg-white/[0.07] text-neutral-200 px-2.5 py-0.5 rounded-full border border-white/10">
+                            ${letter.badge}
+                          </span>
+                        </div>
+                        <p class="text-[11px] font-semibold uppercase tracking-wider text-neutral-400 mb-1.5">${letter.episode}</p>
+                        <h3 class="text-base sm:text-lg font-bold text-white group-hover/card:text-[#E50914] transition-colors mb-2">
+                          ${letter.title}
+                        </h3>
+                        <p class="text-xs text-neutral-400 line-clamp-3 leading-relaxed">
+                          ${letter.preview}
+                        </p>
+                      </div>
+                      <div class="mt-5 pt-3 border-t border-white/10 flex items-center justify-between text-xs font-semibold text-neutral-200">
+                        <span>💌 Read Letter</span>
+                        <span class="text-[#E50914] group-hover/card:translate-x-1 transition-transform">→</span>
+                      </div>
+                    </article>
+                  </div>
+                `
+                        )
+                        .join("")}
+            </div>
+          </section>
+        `;
+            }
+
             if (!rowsHtml) {
                 rowsHtml = `
           <div class="max-w-xl mx-auto text-center py-20 px-4">
@@ -2557,6 +2711,25 @@
             }
             if (openIcon) openIcon.classList.remove("hidden");
             if (closeIcon) closeIcon.classList.add("hidden");
+        }
+
+        function scrollToLettersSection(btnEl) {
+            if (currentFilter !== "all" || searchQuery.trim() !== "") {
+                currentFilter = "all";
+                searchQuery = "";
+                const input = document.getElementById("search-input");
+                if (input) input.value = "";
+                renderRows();
+            }
+            document.querySelectorAll(".nav-pill-btn").forEach((btn) => {
+                btn.classList.remove("text-white", "font-semibold", "nav-active-dot");
+                btn.classList.add("text-neutral-400");
+            });
+            if (btnEl) {
+                btnEl.classList.remove("text-neutral-400");
+                btnEl.classList.add("text-white", "font-semibold", "nav-active-dot");
+            }
+            smoothScrollToElement(document.getElementById("letters-row"));
         }
 
         function setActiveNav(btnEl, category) {
@@ -2710,9 +2883,16 @@
         // =========================================================================
         // BIRTHDAY LETTER MODAL
         // =========================================================================
-        function openBirthdayLetterModal() {
-            document.getElementById("letter-heading").textContent = `Happy Birthday, ${CONFIG.herName}! 🎂`;
-            document.getElementById("letter-body").textContent = CONFIG.birthdayLetter;
+        function openBirthdayLetterModal(letterId = null) {
+            const found = letterId && Array.isArray(CONFIG.birthdayLetters)
+                ? CONFIG.birthdayLetters.find((l) => l.id === letterId)
+                : null;
+            document.getElementById("letter-heading").textContent = found
+                ? found.title
+                : `Happy Birthday, ${CONFIG.herName}! 🎂`;
+            document.getElementById("letter-body").textContent = found
+                ? found.body
+                : CONFIG.birthdayLetter;
             document.getElementById("letter-star").textContent = CONFIG.herName;
 
             const modal = document.getElementById("letter-modal");
