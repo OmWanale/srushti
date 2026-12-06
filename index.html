@@ -1020,6 +1020,19 @@
                     caption: "Unfiltered laughs and main-character energy caught on camera."
                 },
                 {
+                    id: "now-v12",
+                    title: "Birthday Reel • Spotlight",
+                    milestone: "3m",
+                    type: "video",
+                    src: "videos/video-12.mp4",
+                    thumbnail: "",
+                    date: "Video",
+                    location: "Memories Reel",
+                    badge: "TOP 3 PICK",
+                    liked: true,
+                    caption: "A favorite moment right at #3—press play to relive the vibe!"
+                },
+                {
                     id: "now-v3",
                     title: "Birthday Reel • Part 3",
                     milestone: "3m",
@@ -1085,6 +1098,19 @@
                     caption: "The ultimate highlight clip celebrating you and every iconic moment!"
                 },
                 {
+                    id: "now-v13",
+                    title: "Birthday Reel • Encore",
+                    milestone: "6m",
+                    type: "video",
+                    src: "videos/video-13.mp4",
+                    thumbnail: "",
+                    date: "Video",
+                    location: "Memories Reel",
+                    badge: "HIGHLIGHT",
+                    liked: true,
+                    caption: "Pure joy, candid laughter, and unforgettable birthday energy."
+                },
+                {
                     id: "now-v8",
                     title: "Birthday Reel • Part 8",
                     milestone: "12m",
@@ -1111,6 +1137,19 @@
                     caption: "Pure vibes, candid smiles, and nonstop celebration energy."
                 },
                 {
+                    id: "now-v14",
+                    title: "Birthday Reel • Throwback",
+                    milestone: "12m",
+                    type: "video",
+                    src: "videos/video-14.mp4",
+                    thumbnail: "",
+                    date: "Video",
+                    location: "Memories Reel",
+                    badge: "FAN FAVORITE",
+                    liked: true,
+                    caption: "A classic throwback clip guaranteed to make you smile every time."
+                },
+                {
                     id: "now-v10",
                     title: "Birthday Reel • Part 10",
                     milestone: "12m",
@@ -1135,6 +1174,32 @@
                     badge: "FINALE",
                     liked: true,
                     caption: "A special finale clip celebrating Srushtiii and every iconic memory!"
+                },
+                {
+                    id: "now-v15",
+                    title: "Birthday Reel • Bonus Clip",
+                    milestone: "12m",
+                    type: "video",
+                    src: "videos/video-15.mp4",
+                    thumbnail: "",
+                    date: "Video",
+                    location: "Memories Reel",
+                    badge: "NEW CLIP",
+                    liked: true,
+                    caption: "Another priceless moment caught on camera—always worth a replay."
+                },
+                {
+                    id: "now-v16",
+                    title: "Birthday Reel • Grand Encore",
+                    milestone: "12m",
+                    type: "video",
+                    src: "videos/video-16.mp4",
+                    thumbnail: "",
+                    date: "Video",
+                    location: "Main Stage",
+                    badge: "SPECIAL",
+                    liked: true,
+                    caption: "Closing out the reel with main-character energy and the best vibes!"
                 }
             ],
 
@@ -2730,12 +2795,16 @@
                 btnEl.classList.remove("text-neutral-400");
                 btnEl.classList.add("text-white", "font-semibold", "nav-active-dot");
             }
-            requestAnimationFrame(() => {
+            setTimeout(() => {
+                const maxScroll = Math.max(
+                    document.body ? document.body.scrollHeight : 0,
+                    document.documentElement ? document.documentElement.scrollHeight : 0
+                );
                 window.scrollTo({
-                    top: document.documentElement.scrollHeight,
+                    top: maxScroll,
                     behavior: "smooth"
                 });
-            });
+            }, 50);
         }
 
         function setActiveNav(btnEl, category) {
