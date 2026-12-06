@@ -509,15 +509,26 @@
             class="fixed top-0 inset-x-0 z-50 bg-gradient-to-b from-[#0b0b0c]/95 via-[#0b0b0c]/85 to-transparent backdrop-blur-md py-4 sm:py-5 px-5 sm:px-10 transition-all duration-300">
             <div class="max-w-[1600px] mx-auto flex items-center justify-between gap-2 sm:gap-4">
                 <!-- Left Brand Mark + Clean Text Links -->
-                <div class="flex items-center gap-3 sm:gap-10 min-w-0 flex-1 sm:flex-initial">
-                    <a href="#" onclick="resetFilter(); return false;" class="flex items-center select-none shrink-0">
+                <div class="flex items-center gap-3 sm:gap-10">
+                    <!-- Mobile-Only Hamburger Button -->
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle Menu"
+                        class="sm:hidden flex items-center justify-center w-9 h-9 rounded-full bg-white/[0.06] hover:bg-white/[0.14] border border-white/10 text-white transition">
+                        <svg id="mobile-menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                        <svg id="mobile-menu-icon-close" class="hidden w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+
+                    <a href="#" onclick="resetFilter(); closeMobileMenu(); return false;" class="flex items-center select-none shrink-0">
                         <span
                             class="font-display text-3xl sm:text-4xl tracking-wider text-[#E50914] leading-none">NETFLIX</span>
                     </a>
 
-                    <!-- Clean Flat Text Navigation (sideways scroll on mobile, unchanged on sm+) -->
+                    <!-- Desktop Navigation (strictly sm+ unchanged) -->
                     <nav
-                        class="min-w-0 flex-1 sm:flex-initial flex items-center gap-4 sm:gap-7 text-xs sm:text-sm font-medium whitespace-nowrap overflow-x-auto no-scrollbar pr-2 sm:pr-0">
+                        class="hidden sm:flex items-center gap-7 text-sm font-medium whitespace-nowrap">
                         <button onclick="setActiveNav(this, 'all')"
                             class="nav-pill-btn nav-active-dot text-white font-semibold transition shrink-0">Home</button>
                         <button onclick="setActiveNav(this, 'video')"
@@ -561,6 +572,21 @@
                             class="hidden xl:inline text-xs font-semibold text-neutral-200">1 Month</span>
                     </button>
                 </div>
+            </div>
+
+            <!-- Mobile-Only Hamburger Dropdown Drawer -->
+            <div id="mobile-nav-drawer"
+                class="sm:hidden hidden mt-3 pt-3 pb-2 border-t border-white/10 flex-col gap-1 text-sm font-medium">
+                <button onclick="setActiveNav(document.querySelectorAll('.nav-pill-btn')[0], 'all'); closeMobileMenu();"
+                    class="w-full text-left px-3 py-2.5 rounded-lg text-white hover:bg-white/10 transition">Home</button>
+                <button onclick="setActiveNav(document.querySelectorAll('.nav-pill-btn')[1], 'video'); closeMobileMenu();"
+                    class="w-full text-left px-3 py-2.5 rounded-lg text-neutral-300 hover:text-white hover:bg-white/10 transition">Shows & Reels</button>
+                <button onclick="setActiveNav(document.querySelectorAll('.nav-pill-btn')[2], 'photo'); closeMobileMenu();"
+                    class="w-full text-left px-3 py-2.5 rounded-lg text-neutral-300 hover:text-white hover:bg-white/10 transition">Photos</button>
+                <button onclick="setActiveNav(document.querySelectorAll('.nav-pill-btn')[3], 'favorites'); closeMobileMenu();"
+                    class="w-full text-left px-3 py-2.5 rounded-lg text-neutral-300 hover:text-white hover:bg-white/10 transition">My List</button>
+                <button onclick="openBirthdayLetterModal(); closeMobileMenu();"
+                    class="w-full text-left px-3 py-2.5 rounded-lg text-neutral-300 hover:text-white hover:bg-white/10 transition">Note 💌</button>
             </div>
         </header>
 
@@ -2507,6 +2533,30 @@
         function filterCategory(category) {
             currentFilter = category;
             renderRows();
+        }
+
+        function toggleMobileMenu() {
+            const drawer = document.getElementById("mobile-nav-drawer");
+            const openIcon = document.getElementById("mobile-menu-icon-open");
+            const closeIcon = document.getElementById("mobile-menu-icon-close");
+            if (!drawer) return;
+            const isHidden = drawer.classList.contains("hidden");
+            drawer.classList.toggle("hidden", !isHidden);
+            drawer.classList.toggle("flex", isHidden);
+            if (openIcon) openIcon.classList.toggle("hidden", isHidden);
+            if (closeIcon) closeIcon.classList.toggle("hidden", !isHidden);
+        }
+
+        function closeMobileMenu() {
+            const drawer = document.getElementById("mobile-nav-drawer");
+            const openIcon = document.getElementById("mobile-menu-icon-open");
+            const closeIcon = document.getElementById("mobile-menu-icon-close");
+            if (drawer) {
+                drawer.classList.add("hidden");
+                drawer.classList.remove("flex");
+            }
+            if (openIcon) openIcon.classList.remove("hidden");
+            if (closeIcon) closeIcon.classList.add("hidden");
         }
 
         function setActiveNav(btnEl, category) {
