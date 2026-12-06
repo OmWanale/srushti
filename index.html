@@ -465,7 +465,6 @@
             </button>
         </div>
     </div>
-
     <!-- ===================================================================== -->
     <!-- 2. NETFLIX "WHO'S WATCHING?" PROFILE GATE                             -->
     <!-- ===================================================================== -->
@@ -508,36 +507,36 @@
         <!-- MODERN CLEAN TOP BAR -->
         <header id="navbar"
             class="fixed top-0 inset-x-0 z-50 bg-gradient-to-b from-[#0b0b0c]/95 via-[#0b0b0c]/85 to-transparent backdrop-blur-md py-4 sm:py-5 px-5 sm:px-10 transition-all duration-300">
-            <div class="max-w-[1600px] mx-auto flex items-center justify-between gap-4">
+            <div class="max-w-[1600px] mx-auto flex items-center justify-between gap-2 sm:gap-4">
                 <!-- Left Brand Mark + Clean Text Links -->
-                <div class="flex items-center gap-7 sm:gap-10">
-                    <a href="#" onclick="resetFilter(); return false;" class="flex items-center select-none">
+                <div class="flex items-center gap-3 sm:gap-10 min-w-0 flex-1 sm:flex-initial">
+                    <a href="#" onclick="resetFilter(); return false;" class="flex items-center select-none shrink-0">
                         <span
                             class="font-display text-3xl sm:text-4xl tracking-wider text-[#E50914] leading-none">NETFLIX</span>
                     </a>
 
-                    <!-- Clean Flat Text Navigation -->
+                    <!-- Clean Flat Text Navigation (sideways scroll on mobile, unchanged on sm+) -->
                     <nav
-                        class="flex items-center gap-4 sm:gap-7 text-xs sm:text-sm font-medium whitespace-nowrap overflow-x-auto no-scrollbar">
+                        class="min-w-0 flex-1 sm:flex-initial flex items-center gap-4 sm:gap-7 text-xs sm:text-sm font-medium whitespace-nowrap overflow-x-auto no-scrollbar pr-2 sm:pr-0">
                         <button onclick="setActiveNav(this, 'all')"
-                            class="nav-pill-btn nav-active-dot text-white font-semibold transition">Home</button>
+                            class="nav-pill-btn nav-active-dot text-white font-semibold transition shrink-0">Home</button>
                         <button onclick="setActiveNav(this, 'video')"
-                            class="nav-pill-btn text-neutral-400 hover:text-white transition">Shows & Reels</button>
+                            class="nav-pill-btn text-neutral-400 hover:text-white transition shrink-0">Shows & Reels</button>
                         <button onclick="setActiveNav(this, 'photo')"
-                            class="nav-pill-btn text-neutral-400 hover:text-white transition">Photos</button>
+                            class="nav-pill-btn text-neutral-400 hover:text-white transition shrink-0">Photos</button>
                         <button onclick="setActiveNav(this, 'favorites')"
-                            class="nav-pill-btn inline-flex text-neutral-400 hover:text-white transition">My
+                            class="nav-pill-btn inline-flex text-neutral-400 hover:text-white transition shrink-0">My
                             List</button>
                         <button onclick="openBirthdayLetterModal()"
-                            class="nav-pill-btn text-neutral-400 hover:text-white transition">Note 💌</button>
+                            class="nav-pill-btn text-neutral-400 hover:text-white transition shrink-0">Note 💌</button>
                     </nav>
                 </div>
 
                 <!-- Right Controls: Modern Search + Customize + Profile -->
-                <div class="flex items-center gap-3">
+                <div class="flex items-center gap-2 sm:gap-3 shrink-0">
                     <!-- Search Input -->
                     <div
-                        class="flex items-center bg-white/[0.06] hover:bg-white/[0.1] border border-white/10 focus-within:border-white/30 rounded-full px-3.5 py-1.5 transition">
+                        class="flex items-center bg-white/[0.06] hover:bg-white/[0.1] border border-white/10 focus-within:border-white/30 rounded-full px-2.5 sm:px-3.5 py-1.5 transition">
                         <svg class="w-4 h-4 text-neutral-400 shrink-0" fill="none" stroke="currentColor"
                             stroke-width="2" viewBox="0 0 24 24">
                             <circle cx="11" cy="11" r="8"></circle>
@@ -545,7 +544,7 @@
                         </svg>
                         <input id="search-input" type="text" oninput="handleSearch(this.value)"
                             placeholder="Search memories..."
-                            class="bg-transparent text-xs sm:text-sm text-white placeholder-neutral-400 pl-2 w-20 sm:w-32 focus:w-36 sm:focus:w-48 outline-none transition-all" />
+                            class="bg-transparent text-xs sm:text-sm text-white placeholder-neutral-400 pl-2 w-14 sm:w-32 focus:w-28 sm:focus:w-48 outline-none transition-all" />
                     </div>
 
                     <!-- Replay Intro -->
