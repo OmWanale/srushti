@@ -2512,7 +2512,7 @@
                 const isTopTenRow = rowIndex === 0 && currentFilter === "all" && !query;
 
                 rowsHtml += `
-          <section id="letters-row" class="relative group/row">
+          <section id="letters-row" class="relative group/row scroll-mt-24">
             <div class="max-w-[1600px] mx-auto px-4 sm:px-8 md:px-12 mb-3 sm:mb-4 flex items-center justify-between">
               <div class="flex items-center gap-3">
                 ${isTopTenRow ? `<span class="bg-[#E50914] text-white text-[10px] font-black tracking-widest uppercase px-2 py-1 rounded">TOP 10</span>` : ""}
@@ -2610,7 +2610,7 @@
 
             if (!isFilteredView && Array.isArray(CONFIG.birthdayLetters) && CONFIG.birthdayLetters.length) {
                 rowsHtml += `
-          <section id="letters-row" class="relative group/row">
+          <section id="letters-row" class="relative group/row scroll-mt-24">
             <div class="max-w-[1600px] mx-auto px-5 sm:px-10 md:px-14 mb-4 flex items-center justify-between">
               <div class="flex items-center gap-3">
                 <span class="w-1 h-5 rounded-full bg-[#E50914]"></span>
@@ -2714,6 +2714,7 @@
         }
 
         function scrollToLettersSection(btnEl) {
+            closeMobileMenu();
             if (currentFilter !== "all" || searchQuery.trim() !== "") {
                 currentFilter = "all";
                 searchQuery = "";
@@ -2729,7 +2730,12 @@
                 btnEl.classList.remove("text-neutral-400");
                 btnEl.classList.add("text-white", "font-semibold", "nav-active-dot");
             }
-            smoothScrollToElement(document.getElementById("letters-row"));
+            requestAnimationFrame(() => {
+                window.scrollTo({
+                    top: document.documentElement.scrollHeight,
+                    behavior: "smooth"
+                });
+            });
         }
 
         function setActiveNav(btnEl, category) {
